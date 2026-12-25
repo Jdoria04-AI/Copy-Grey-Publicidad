@@ -374,6 +374,13 @@ button {
     text-wrap: balance;
 }
 
+/* Cuando el encabezado cierra con botones (CTA de cierre, bloque puente),
+   el párrafo no trae margen inferior y el botón quedaba pegado a él. */
+.encabezado-seccion > p + .btn,
+.encabezado-seccion > p + .cta-cierre-acciones {
+    margin-top: var(--sp-8);
+}
+
 /* Bandas oscuras: hero, portafolio, CTA y footer comparten el mismo navy. */
 .hero-dark {
     background-color: var(--brand-900);
@@ -628,6 +635,16 @@ button {
     background-color: var(--gris-50);
     color: var(--brand-500);
 }
+
+/* "Ver todos los servicios" encabeza el submenú: va en azul y una línea lo
+   separa de los seis enlaces individuales. */
+.nav-dropdown-todos {
+    margin-bottom: var(--sp-2);
+    padding-bottom: var(--sp-2);
+    border-bottom: 1px solid var(--gris-200);
+}
+
+.nav-dropdown-todos a { color: var(--brand-500); }
 
 .nav-item-dropdown.abierto .nav-dropdown {
     opacity: 1;
@@ -1382,6 +1399,19 @@ button {
 .ts--verde  { --acento: var(--verde); }
 .ts--morado { --acento: var(--morado); }
 
+/* Variante de servicios.html: la tarjeta suma la lista de lo que incluye.
+   Reutiliza .tp-lista (su color sale del mismo --acento); aquí solo se
+   compacta y se separa del "Ver servicio". */
+.tarjeta-servicio .tp-lista {
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-6);
+}
+
+/* Enlace "Ver todos los servicios" bajo la rejilla de la portada. */
+.ver-todos-servicios {
+    margin-top: var(--sp-10);
+}
+
 
 /* ==========================================================================
    11b. CIERRE DE LA PORTADA
@@ -1443,6 +1473,22 @@ button {
     background-color: rgba(255, 255, 255, 0.10);
     border-color: rgba(255, 255, 255, 0.5);
 }
+
+/* El mismo papel que .btn--fantasma, pero sobre fondo claro. */
+.btn--contorno {
+    color: var(--brand-500);
+    background-color: transparent;
+    border: 1px solid color-mix(in srgb, var(--brand-500) 35%, transparent);
+}
+
+.btn--contorno:hover {
+    background-color: color-mix(in srgb, var(--brand-500) 8%, transparent);
+    border-color: var(--brand-500);
+}
+
+/* Bloque puente de servicios.html: encabezado de sección con botones
+   debajo, sin el margen inferior que separaría una rejilla que aquí no hay. */
+.seccion-puente { margin-bottom: 0; }
 
 
 /* ==========================================================================
@@ -2862,6 +2908,16 @@ button {
     .nav-dropdown a[aria-current] {
         background-color: transparent;
     }
+
+    /* En el acordeón cada enlace ya lleva su propia línea: el separador
+       pasa al enlace, un trazo más grueso que el de los demás. */
+    .nav-dropdown-todos {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: 0;
+    }
+
+    .nav-dropdown-todos a { border-bottom: 2px solid var(--gris-200); }
 
     /* El botón del navbar se mueve dentro del panel en móvil. */
     .nav-btn { display: none; }
