@@ -2390,6 +2390,76 @@ button {
 
 
 /* ==========================================================================
+   15b. PÁGINAS LEGALES (privacidad.html, terminos.html)
+   --------------------------------------------------------------------------
+   Texto corrido de lectura larga: columna estrecha (~70 caracteres por
+   línea) y jerarquía discreta, sin tarjetas ni rejillas.
+   ========================================================================== */
+.texto-legal {
+    max-width: 46rem;
+    margin-inline: auto;
+    color: var(--gris-700);
+    line-height: 1.75;
+}
+
+.legal-actualizado {
+    margin-bottom: var(--sp-8);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--gris-500);
+}
+
+.texto-legal h2 {
+    margin: var(--sp-10) 0 var(--sp-3);
+    font-size: var(--fs-h3);
+    color: var(--brand-900);
+}
+
+.texto-legal h2:first-of-type { margin-top: 0; }
+
+.texto-legal p,
+.texto-legal ul {
+    margin-bottom: var(--sp-4);
+}
+
+.texto-legal ul {
+    padding-left: var(--sp-6);
+    list-style: disc;
+}
+
+.texto-legal li { margin-bottom: var(--sp-2); }
+
+.texto-legal li::marker { color: var(--brand-500); }
+
+.texto-legal a {
+    color: var(--brand-500);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+.texto-legal a:hover { color: var(--brand-700); }
+
+/* Caja con los datos de contacto (salen del CONFIG de main.js). */
+.legal-contacto {
+    margin: var(--sp-6) 0;
+    padding: var(--sp-6);
+    border: 1px solid var(--gris-200);
+    border-left: 4px solid var(--brand-500);
+    border-radius: var(--radio-md);
+    background-color: var(--gris-50);
+    list-style: none;
+}
+
+.texto-legal .legal-contacto { padding-left: var(--sp-6); list-style: none; }
+
+.legal-contacto li { margin-bottom: var(--sp-1); }
+
+.legal-contacto li:last-child { margin-bottom: 0; }
+
+.legal-contacto strong { color: var(--brand-900); }
+
+
+/* ==========================================================================
    16. FORMULARIO DE CONTACTO (contacto.html)
    ========================================================================== */
 .formulario-contacto {

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jdoria04-ai.github.io/Copy-Grey-Publicidad/sitemap.xml
