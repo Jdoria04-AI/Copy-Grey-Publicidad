@@ -97,6 +97,10 @@
             <circle cx="12" cy="12" r="10" fill="currentColor"/>
             <path d="M7.8 12.3l2.7 2.7 5.7-5.7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
         </symbol>
+        <!-- Comillas: dos trazos iguales, usado en las tarjetas de testimonios -->
+        <symbol id="ico-comillas" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M9.3 6.1C6.4 7.7 5 10 5 13c0 1 .2 1.8.6 2.4.5.8 1.3 1.2 2.4 1.2.7 0 1.4-.3 1.9-.8.5-.5.8-1.1.8-1.9 0-.7-.2-1.3-.7-1.8-.4-.5-1-.7-1.8-.8h-.3c.2-1.6 1.3-3 3.2-4.1zm9.4 0c-2.9 1.6-4.3 3.9-4.3 6.9 0 1 .2 1.8.6 2.4.5.8 1.3 1.2 2.4 1.2.7 0 1.4-.3 1.9-.8.5-.5.8-1.1.8-1.9 0-.7-.2-1.3-.7-1.8-.4-.5-1-.7-1.8-.8h-.3c.2-1.6 1.3-3 3.2-4.1z"/>
+        </symbol>
     </svg>
 
     <!-- =========================================================
@@ -346,6 +350,54 @@
         </section>
 
         <!-- =========================================================
+             3b. CTA CON IMAGEN — PRODUCCIÓN PROPIA
+             Pensada para mostrar el plotter real cuando tengas la foto del
+             tuyo. Mientras tanto usa assets/plotter-900.webp y
+             assets/plotter-1400.webp (fotografía de referencia).
+        ========================================================== -->
+        <section class="seccion">
+            <div class="contenedor">
+                <div class="cta-produccion-grid">
+
+                    <div class="cta-produccion-texto" data-revelar>
+                        <span class="eyebrow-puntos">Producción propia</span>
+                        <h2>Tecnología de punta <span class="texto-azul">en cada pieza</span></h2>
+                        <p>
+                            Contamos con equipo propio de impresión y corte de gran formato, así que
+                            controlamos cada paso del proceso: calidad constante, tiempos de entrega
+                            más cortos y precios sin intermediarios.
+                        </p>
+
+                        <ul class="lista-servicios">
+                            <li><svg class="ico" width="19" height="19" aria-hidden="true"><use href="#ico-check"/></svg> Impresión y corte en el mismo equipo</li>
+                            <li><svg class="ico" width="19" height="19" aria-hidden="true"><use href="#ico-check"/></svg> Materiales de alta resistencia y duración</li>
+                            <li><svg class="ico" width="19" height="19" aria-hidden="true"><use href="#ico-check"/></svg> Control de calidad en cada tiraje</li>
+                        </ul>
+
+                        <a href="#" class="btn btn--whatsapp" data-servicio="Impresión Gran Formato y Plotter">
+                            <svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-wa"/></svg>
+                            Cotizar por WhatsApp
+                        </a>
+                    </div>
+
+                    <div class="cta-produccion-imagen" data-revelar style="--i:1">
+                        <img src="assets/plotter-1400.webp"
+                             srcset="assets/plotter-900.webp 900w, assets/plotter-1400.webp 1400w"
+                             sizes="(max-width: 1024px) 100vw, 46vw"
+                             width="1400" height="970"
+                             alt="Plotter de impresión y corte de gran formato en funcionamiento"
+                             loading="lazy" decoding="async">
+                        <span class="cta-produccion-etiqueta">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                            Equipo propio
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
              4. TRABAJOS
         ========================================================== -->
         <section id="trabajos" class="seccion seccion-portafolio hero-dark">
@@ -418,6 +470,94 @@
                     </a>
                 </div>
 
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4b. TESTIMONIOS
+
+             IMPORTANTE: las 3 tarjetas de abajo son un molde, no reseñas
+             reales. Antes de publicar, reemplaza en cada una el nombre, el
+             negocio y el texto de la cita por una opinión real de un
+             cliente (o bórrala si no tienes una todavía). Para añadir o
+             quitar una tarjeta, copia o borra un <article
+             class="tarjeta-testimonio"> completo.
+        ========================================================== -->
+        <section id="testimonios" class="seccion seccion-alterna testimonios">
+            <div class="contenedor">
+
+                <div class="encabezado-seccion" data-revelar>
+                    <span class="eyebrow-puntos">Clientes</span>
+                    <h2>Lo que dicen quienes <span class="texto-azul">ya trabajaron con nosotros</span></h2>
+                    <p>Negocios y organizadores de eventos que confiaron su proyecto a Copy Grey.</p>
+                </div>
+
+                <div class="grid-testimonios">
+
+                    <article class="tarjeta-testimonio t--azul" data-revelar style="--i:0">
+                        <span class="testimonio-comillas" aria-hidden="true">
+                            <svg width="28" height="28"><use href="#ico-comillas"/></svg>
+                        </span>
+                        <div class="testimonio-estrellas" aria-label="5 de 5 estrellas">
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                        </div>
+                        <p class="testimonio-texto">"Escribe aquí la opinión real de tu cliente sobre el servicio recibido."</p>
+                        <div class="testimonio-autor">
+                            <span class="testimonio-avatar" aria-hidden="true">NC</span>
+                            <div>
+                                <strong>Nombre del cliente</strong>
+                                <span>Nombre del negocio</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-testimonio t--verde" data-revelar style="--i:1">
+                        <span class="testimonio-comillas" aria-hidden="true">
+                            <svg width="28" height="28"><use href="#ico-comillas"/></svg>
+                        </span>
+                        <div class="testimonio-estrellas" aria-label="5 de 5 estrellas">
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                        </div>
+                        <p class="testimonio-texto">"Escribe aquí la opinión real de tu cliente sobre el servicio recibido."</p>
+                        <div class="testimonio-autor">
+                            <span class="testimonio-avatar" aria-hidden="true">NC</span>
+                            <div>
+                                <strong>Nombre del cliente</strong>
+                                <span>Nombre del negocio</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="tarjeta-testimonio t--morado" data-revelar style="--i:2">
+                        <span class="testimonio-comillas" aria-hidden="true">
+                            <svg width="28" height="28"><use href="#ico-comillas"/></svg>
+                        </span>
+                        <div class="testimonio-estrellas" aria-label="5 de 5 estrellas">
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                            <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-estrella"/></svg>
+                        </div>
+                        <p class="testimonio-texto">"Escribe aquí la opinión real de tu cliente sobre el servicio recibido."</p>
+                        <div class="testimonio-autor">
+                            <span class="testimonio-avatar" aria-hidden="true">NC</span>
+                            <div>
+                                <strong>Nombre del cliente</strong>
+                                <span>Nombre del negocio</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
             </div>
         </section>
 
@@ -507,7 +647,7 @@
                         <li><a href="paquetes.html"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#ico-chevron"/></svg>Paquetes</a></li>
                         <li><a href="trabajos.html"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#ico-chevron"/></svg>Portafolio</a></li>
                         <li><a href="nosotros.html"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#ico-chevron"/></svg>Nosotros</a></li>
-                        <li><a href="nosotros.html"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#ico-chevron"/></svg>Clientes</a></li>
+                        <li><a href="#testimonios"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#ico-chevron"/></svg>Clientes</a></li>
                         <li><a href="contacto.html"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#ico-chevron"/></svg>Contacto</a></li>
                     </ul>
                 </nav>

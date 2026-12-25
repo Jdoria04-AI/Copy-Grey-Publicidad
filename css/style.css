@@ -1,0 +1,3066 @@
+/* ==========================================================================
+   COPY GREY PUBLICIDAD — Hoja de estilos
+   --------------------------------------------------------------------------
+   ÍNDICE
+     01. Fuentes
+     02. Tokens de diseño (:root)
+     03. Reset y base
+     04. Utilidades
+     05. Layout de secciones
+     06. Botones
+     07. Navbar
+     08. Hero
+     09. Barra de confianza
+     10. Paquetes
+     11. Tarjetas de servicio (portada)
+     11b. Cierre de la portada
+     11c. CTA con imagen (producción propia)
+     12. Portafolio
+     12b. Testimonios
+     13. Por qué elegirnos (+ transición diagonal hacia el footer)
+     14. Footer
+     15. Páginas internas (servicios y paquetes)
+     16. Formulario de contacto (contacto.html)
+     17. Botón flotante de WhatsApp
+     18. Animaciones de revelado
+     19. Responsive
+     20. Movimiento reducido e impresión
+
+   Nota: la numeración de abajo tenía dos secciones marcadas como "12." por
+   error (Portafolio y Por qué elegirnos). Se corrigió aquí y en los
+   comentarios de cada bloque; ningún selector cambió.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   01. FUENTES
+   Los titulares usan Montserrat y el texto Inter (se cargan desde Google Fonts
+   en el <head> de index.html).
+
+   ¿Quieres usar la tipografía original de la marca? Copia el archivo
+   Vonique_43_D.ttf dentro de /assets, descomenta este bloque y añade
+   'Vonique_43_D' al principio de --fuente-display.
+
+   Se deja comentado a propósito: mientras el .ttf no exista, el navegador
+   pediría el archivo en cada visita y recibiría un 404.
+
+@font-face {
+    font-family: 'Vonique_43_D';
+    src: url('../assets/Vonique_43_D.ttf') format('truetype');
+    font-display: swap;
+}
+   ========================================================================== */
+
+
+/* ==========================================================================
+   02. TOKENS DE DISEÑO
+   ========================================================================== */
+:root {
+    /* --- Marca --- */
+    --brand-900: #011638;   /* Navy corporativo: hero, portafolio, CTA, footer */
+    --brand-800: #04214f;   /* Navy un punto más claro, para degradados */
+    --brand-700: #003a99;
+    --brand-500: #005ce6;   /* Azul vibrante de titulares y acentos */
+    --brand-400: #2b7fff;   /* Azul claro para resaltos sobre fondo oscuro */
+
+    /* --- Acentos --- */
+    --verde:          #00b94a;
+    --azul:           #005ce6;
+    --morado:         #6a35ff;
+    --whatsapp:       #25d366;
+    --whatsapp-hover: #1da851;
+    --estrella:       #fbbf24;
+
+    /* --- Footer --- */
+    /* Navy casi negro: un punto más oscuro que --brand-900 para que se separe
+       de la banda del CTA que va justo encima, sin salirse de la gama azul. */
+    --footer-bg: #01091a;
+
+    /* Cuatricromía, solo para el filo superior decorativo del footer. */
+    --cmyk-c: #00aeef;
+    --cmyk-m: #ec008c;
+    --cmyk-y: #ffd200;
+
+    /* --- Neutros --- */
+    --blanco:   #ffffff;
+    --gris-50:  #f8fafc;
+    --gris-100: #f1f5f9;
+    --gris-200: #e2e8f0;
+    --gris-300: #cbd5e1;
+    --gris-400: #94a3b8;
+    --gris-500: #64748b;
+    --gris-600: #475569;
+    --gris-700: #334155;
+    --gris-800: #1e293b;
+    --gris-900: #0f172a;
+
+    /* --- Tipografía --- */
+    --fuente-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+    --fuente-texto:   'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    /* Escala fluida: evita tener que redefinir tamaños en cada media query. */
+    --fs-h1:      clamp(2.25rem, 1.60rem + 2.78vw, 4.5rem);
+    --fs-h2:      clamp(1.75rem, 1.27rem + 2.07vw, 3.2rem);
+    --fs-h2-sm:   clamp(1.60rem, 1.24rem + 1.55vw, 2.7rem);
+    --fs-h3:      clamp(1.375rem, 1.26rem + 0.49vw, 1.7rem);
+    --fs-lead:    clamp(1.00rem, 0.93rem + 0.30vw, 1.25rem);
+    --fs-base:    1rem;
+    --fs-sm:      0.9375rem;
+    --fs-xs:      0.8125rem;
+
+    /* --- Espaciado (escala de 4px) --- */
+    --sp-1:  0.25rem;
+    --sp-2:  0.5rem;
+    --sp-3:  0.75rem;
+    --sp-4:  1rem;
+    --sp-5:  1.25rem;
+    --sp-6:  1.5rem;
+    --sp-8:  2rem;
+    --sp-10: 2.5rem;
+    --sp-12: 3rem;
+    --sp-16: 4rem;
+    --sp-20: 5rem;
+
+    /* Aire vertical de cada sección, proporcional al ancho de pantalla. */
+    --sp-seccion: clamp(3.5rem, 2rem + 4vw, 5.5rem);
+
+    /* --- Layout --- */
+    /* Contenedor ancho: en pantallas de 1920px deja ~160px por lado en vez de
+       los ~368px que dejaba antes. El tope evita que en monitores muy grandes
+       las líneas de texto se vuelvan incómodas de leer. */
+    --ancho-max: 1680px;
+    --pad-x:     clamp(1.25rem, 3vw, 2.5rem);
+    --nav-h:     96px;
+
+    /* Medidas con las que el hero calcula su alto para que la barra de
+       confianza entre completa en la primera pantalla. */
+    --trust-h:       120px;  /* alto de la barra en escritorio (1 fila) */
+    --trust-solape:   70px;  /* cuánto monta sobre la banda del hero */
+    --fold-aire:      28px;  /* respiro entre la barra y el borde inferior */
+
+    /* --- Radios --- */
+    --radio-sm:   8px;
+    --radio-md:   12px;
+    --radio-lg:   20px;
+    --radio-pill: 999px;
+
+    /* --- Sombras ---
+       En capas, no de una sola pasada. Una sombra real tiene un contacto
+       cercano y muy tenue que ancla el objeto al fondo, más una difusión
+       amplia y suave. Con un único desenfoque el resultado se ve plano o
+       sucio; con dos o tres capas gana profundidad sin oscurecerse.
+       Mismo tono azulado de siempre: cambia la forma, no el color. */
+    --sombra-sm:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 2px 6px rgba(2, 22, 56, 0.04);
+    --sombra-md:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 4px 10px rgba(2, 22, 56, 0.04),
+        0 10px 24px rgba(2, 22, 56, 0.05);
+    --sombra-lg:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 8px 18px rgba(2, 22, 56, 0.05),
+        0 20px 44px rgba(2, 22, 56, 0.07);
+    --sombra-xl:
+        0 1px 2px rgba(2, 22, 56, 0.05),
+        0 12px 28px rgba(2, 22, 56, 0.07),
+        0 32px 68px rgba(2, 22, 56, 0.10);
+
+    /* --- Movimiento --- */
+    --dur:      0.28s;
+    --dur-lenta: 0.5s;
+    --ease:     cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* ==========================================================================
+   03. RESET Y BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Compensa el navbar sticky para que no tape el destino de cada ancla. */
+    scroll-padding-top: calc(var(--nav-h) + var(--sp-4));
+    /* Red de seguridad: ningún desbordamiento accidental produce scroll lateral. */
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--fuente-texto);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+    color: var(--gris-700);
+    background-color: var(--blanco);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fuente-display);
+    color: var(--gris-900);
+    text-wrap: balance;
+}
+
+/* El interlineado baja según sube el tamaño: un titular de 50px necesita las
+   líneas juntas para leerse como un bloque, pero ese mismo 1.15 asfixia un
+   h3 de 21px que envuelve a dos líneas. Y el tracking negativo se reduce por
+   el mismo motivo: solo compensa el exceso de aire de los cuerpos grandes. */
+h1 { font-size: var(--fs-h1);    font-weight: 800; line-height: 1.08; letter-spacing: -0.022em; }
+h2 { font-size: var(--fs-h2);    font-weight: 800; line-height: 1.14; letter-spacing: -0.018em; }
+h3 { font-size: var(--fs-h3);    font-weight: 700; line-height: 1.28; letter-spacing: -0.008em; }
+h4 { font-size: var(--fs-base);  font-weight: 700; line-height: 1.35; letter-spacing: -0.005em; }
+
+p { text-wrap: pretty; }
+
+/* Selección de texto con el azul de marca en lugar del azul por defecto del
+   navegador, que no tiene nada que ver con la identidad del sitio. */
+::selection {
+    background-color: color-mix(in srgb, var(--brand-500) 22%, transparent);
+    color: var(--brand-900);
+}
+
+.hero-dark ::selection,
+.footer ::selection {
+    background-color: color-mix(in srgb, var(--brand-400) 32%, transparent);
+    color: var(--blanco);
+}
+
+/* Barra de desplazamiento discreta, en los mismos grises de la paleta.
+   La del sistema, ancha y gris cemento, rompe el acabado en pantallas
+   claras como estas. */
+@supports (scrollbar-width: thin) {
+    html {
+        scrollbar-width: thin;
+        scrollbar-color: var(--gris-300) transparent;
+    }
+}
+
+img,
+picture,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+img { height: auto; }
+
+/* Cuando <picture> envuelve una imagen que debe llenar su contenedor,
+   el propio <picture> tiene que estirarse también. */
+.hero-image picture,
+.item-galeria picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+a { color: inherit; }
+
+ul { list-style: none; }
+
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Foco visible y consistente en todo elemento interactivo. */
+:where(a, button, [tabindex]):focus-visible {
+    outline: 3px solid var(--brand-400);
+    outline-offset: 3px;
+    border-radius: var(--radio-sm);
+}
+
+
+/* ==========================================================================
+   04. UTILIDADES
+   ========================================================================== */
+
+/* Iconos instanciados desde el sprite <use>: nunca deben encogerse dentro de
+   un contenedor flex (botones, ítems de lista). El color se resuelve con
+   fill="currentColor" en el propio <symbol>. */
+.ico { flex-shrink: 0; }
+
+/* Utilidad: texto visible solo para lectores de pantalla. */
+.solo-lectores {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Enlace de salto: invisible hasta que recibe foco con el teclado. */
+.salto-contenido {
+    position: absolute;
+    top: var(--sp-2);
+    left: var(--sp-2);
+    z-index: 2000;
+    padding: var(--sp-3) var(--sp-5);
+    background: var(--brand-500);
+    color: var(--blanco);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radio-pill);
+    transform: translateY(-150%);
+    transition: transform var(--dur) var(--ease);
+}
+
+.salto-contenido:focus-visible {
+    transform: translateY(0);
+}
+
+/* Saltos de línea maquetados: se conservan en desktop, desaparecen en móvil. */
+.br-desktop { display: inline; }
+
+.texto-azul,
+.resalto-azul { color: var(--brand-500); }
+
+/* Sobre fondo oscuro el azul necesita más luminosidad para contrastar. */
+.hero-dark .resalto-azul,
+.hero-dark .texto-azul,
+.seccion-portafolio .texto-azul { color: var(--brand-400); }
+
+
+/* ==========================================================================
+   05. LAYOUT DE SECCIONES
+   ========================================================================== */
+.contenedor {
+    width: 100%;
+    max-width: var(--ancho-max);
+    margin-inline: auto;
+    padding-inline: var(--pad-x);
+}
+
+.seccion {
+    padding-block: var(--sp-seccion);
+}
+
+.encabezado-seccion {
+    text-align: center;
+    max-width: 46rem;
+    margin: 0 auto var(--sp-12);
+}
+
+.encabezado-seccion h2 {
+    margin-bottom: var(--sp-3);
+}
+
+/* El párrafo se estrecha respecto al titular: a 46rem la línea llegaba a 77
+   caracteres y partía dejando dos palabras sueltas abajo. Entre 55 y 65 es
+   donde el ojo salta de línea sin esfuerzo, y `balance` reparte las palabras
+   para que ninguna línea quede huérfana. */
+.encabezado-seccion p {
+    max-width: 38rem;
+    margin-inline: auto;
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    color: var(--gris-600);
+    font-weight: 500;
+    text-wrap: balance;
+}
+
+/* Bandas oscuras: hero, portafolio, CTA y footer comparten el mismo navy. */
+.hero-dark {
+    background-color: var(--brand-900);
+    color: var(--blanco);
+}
+
+.hero-dark h1,
+.hero-dark h2,
+.hero-dark h3 { color: var(--blanco); }
+
+
+/* ==========================================================================
+   06. BOTONES
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-2);
+    padding: var(--sp-3) var(--sp-6);
+    border-radius: var(--radio-pill);
+    font-family: var(--fuente-texto);
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform var(--dur) var(--ease),
+                background-color var(--dur) var(--ease),
+                box-shadow var(--dur) var(--ease),
+                color var(--dur) var(--ease);
+}
+
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn svg { flex-shrink: 0; }
+
+/* --- Variantes --- */
+/* El halo verde va en dos capas: un contacto corto que asienta el botón sobre
+   el fondo y una difusión amplia que lo hace flotar. Con un solo desenfoque
+   se veía como una mancha uniforme. Mismo verde de siempre. */
+.btn--whatsapp {
+    background-color: var(--whatsapp);
+    color: var(--blanco);
+    box-shadow:
+        0 1px 2px rgba(21, 128, 61, 0.20),
+        0 6px 16px rgba(37, 211, 102, 0.26);
+}
+
+.btn--whatsapp:hover {
+    background-color: var(--whatsapp-hover);
+    box-shadow:
+        0 1px 2px rgba(21, 128, 61, 0.22),
+        0 10px 26px rgba(37, 211, 102, 0.36);
+}
+
+.btn--blanco {
+    background-color: var(--blanco);
+    color: var(--brand-900);
+    box-shadow: var(--sombra-lg);
+}
+
+.btn--blanco:hover {
+    box-shadow: var(--sombra-xl);
+    color: var(--brand-500);
+}
+
+/* Botón grande del hero: texto centrado con la flecha anclada a la derecha. */
+.btn--hero {
+    width: 100%;
+    max-width: 26rem;
+    padding: var(--sp-4) var(--sp-6);
+    font-size: clamp(1rem, 0.9rem + 0.35vw, 1.15rem);
+    justify-content: space-between;
+}
+
+.btn--hero .btn-contenido {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-inline: auto;
+}
+
+.btn--hero .flecha-btn {
+    opacity: 0.85;
+    transition: transform var(--dur) var(--ease);
+}
+
+.btn--hero:hover .flecha-btn {
+    transform: translateX(4px);
+    opacity: 1;
+}
+
+/* La flecha también se desplaza en los botones normales que la llevan. */
+.btn .flecha-btn {
+    transition: transform var(--dur) var(--ease);
+}
+
+.btn:hover .flecha-btn {
+    transform: translateX(4px);
+}
+
+
+/* ==========================================================================
+   07. NAVBAR
+   ========================================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--blanco);
+    box-shadow: 0 1px 0 var(--gris-200);
+    transition: box-shadow var(--dur) var(--ease);
+}
+
+.navbar--scrolled {
+    box-shadow: 0 4px 24px rgba(2, 22, 56, 0.10);
+}
+
+.nav-container {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--sp-4);
+    min-height: var(--nav-h);
+    max-width: var(--ancho-max);
+    margin-inline: auto;
+    padding-inline: var(--pad-x);
+}
+
+.logo-enlace {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: clamp(46px, 5vw, 72px);
+    width: auto;
+    object-fit: contain;
+}
+
+/* El botón de WhatsApp duplicado solo existe para el panel móvil. */
+.nav-item-movil { display: none; }
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: clamp(1.25rem, 2.6vw, 2.75rem);
+}
+
+.nav-links a,
+.nav-dropdown-toggle {
+    position: relative;
+    display: inline-block;
+    padding-block: var(--sp-2);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--gris-700);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+}
+
+/* Subrayado que crece desde el centro. */
+.nav-links a::after,
+.nav-dropdown-toggle::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--brand-500);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width var(--dur) var(--ease);
+}
+
+.nav-links a:hover,
+.nav-links a[aria-current='true'],
+.nav-item-dropdown:hover .nav-dropdown-toggle,
+.nav-item-dropdown.abierto .nav-dropdown-toggle {
+    color: var(--brand-500);
+}
+
+.nav-links a:hover::after,
+.nav-links a[aria-current='true']::after,
+.nav-item-dropdown:hover .nav-dropdown-toggle::after,
+.nav-item-dropdown.abierto .nav-dropdown-toggle::after {
+    width: 100%;
+}
+
+.nav-btn {
+    padding: var(--sp-3) var(--sp-6);
+}
+
+/* --- Desplegable "Servicios" --- */
+.nav-item-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nav-dropdown-toggle .ico-caret {
+    color: var(--gris-400);
+    transform: rotate(90deg);
+    transition: transform var(--dur) var(--ease);
+}
+
+.nav-item-dropdown.abierto .nav-dropdown-toggle .ico-caret {
+    transform: rotate(-90deg);
+}
+
+.nav-dropdown {
+    position: absolute;
+    top: calc(100% + var(--sp-3));
+    left: 50%;
+    min-width: 15.5rem;
+    padding: var(--sp-3);
+    background-color: var(--blanco);
+    border: 1px solid var(--gris-200);
+    border-radius: var(--radio-md);
+    box-shadow: var(--sombra-lg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 8px);
+    transition: opacity var(--dur) var(--ease),
+                transform var(--dur) var(--ease),
+                visibility var(--dur) var(--ease);
+    z-index: 20;
+}
+
+.nav-dropdown a {
+    display: block;
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--radio-sm);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--gris-700);
+    text-decoration: none;
+    transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.nav-dropdown a:hover,
+.nav-dropdown a[aria-current] {
+    background-color: var(--gris-50);
+    color: var(--brand-500);
+}
+
+.nav-item-dropdown.abierto .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* El hover solo abre el desplegable en escritorio con puntero preciso:
+   en táctil/tablet el clic (controlado por JS) es la única vía. */
+@media (hover: hover) and (min-width: 1025px) {
+    .nav-item-dropdown:hover .nav-dropdown,
+    .nav-item-dropdown:focus-within .nav-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0);
+    }
+
+    .nav-item-dropdown:hover .nav-dropdown-toggle .ico-caret,
+    .nav-item-dropdown:focus-within .nav-dropdown-toggle .ico-caret {
+        transform: rotate(-90deg);
+    }
+}
+
+/* --- Hamburguesa (solo móvil) --- */
+.nav-toggle {
+    display: none;
+    justify-self: end;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radio-sm);
+    color: var(--brand-900);
+}
+
+.nav-toggle-barras,
+.nav-toggle-barras::before,
+.nav-toggle-barras::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2.5px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition: transform var(--dur) var(--ease),
+                opacity var(--dur) var(--ease);
+}
+
+.nav-toggle-barras::before { transform: translateY(-8px); }
+.nav-toggle-barras::after  { transform: translateY(5.5px); }
+
+/* Estado abierto: las tres barras se convierten en una X. */
+.nav-toggle[aria-expanded='true'] .nav-toggle-barras {
+    transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle-barras::before {
+    opacity: 0;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle-barras::after {
+    transform: translateY(-2.5px) rotate(-90deg);
+}
+
+
+/* ==========================================================================
+   08. HERO
+   ========================================================================== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    /* Rejilla con el contenido centrado: si el hero crece para llenar la
+       primera pantalla, el texto queda centrado en vez de pegado arriba. */
+    display: grid;
+    align-content: center;
+    /* Márgenes verticales relativos al alto de la ventana. En pantallas bajas
+       se comprimen solos, que es lo que permite que la barra de confianza
+       siga entrando completa sin desplazarse. */
+    padding-block: clamp(1.75rem, 4vh, 3.5rem) clamp(4.5rem, 10vh, 7rem);
+}
+
+/* El hero ocupa justo el alto que sobra tras descontar el navbar y la barra
+   de confianza (más el solape con el que ésta monta encima). Así la barra
+   termina dentro de la primera pantalla, con un respiro de --fold-aire.
+   Solo se aplica en escritorio: al apilarse en móvil, la barra pasa a ocupar
+   tres filas y encajarla arriba dejaría de tener sentido. */
+@media (min-width: 1025px) {
+    .hero {
+        min-height: calc(100vh  - var(--nav-h) - var(--trust-h) + var(--trust-solape) - var(--fold-aire));
+        min-height: calc(100svh - var(--nav-h) - var(--trust-h) + var(--trust-solape) - var(--fold-aire));
+    }
+}
+
+/* Halo azul muy sutil que da profundidad al navy plano. */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70% 90% at 12% 30%, rgba(0, 92, 230, 0.20), transparent 60%);
+    pointer-events: none;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: var(--ancho-max);
+    margin-inline: auto;
+    padding-inline: var(--pad-x);
+}
+
+.hero-text {
+    /* Suficiente para que "Imprime fuerza" quepa en una línea al tamaño máximo. */
+    max-width: 44rem;
+}
+
+.hero-text .subtitulo {
+    display: block;
+    margin-bottom: var(--sp-3);
+    font-family: var(--fuente-texto);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand-400);
+}
+
+.hero-text h1 {
+    margin-bottom: clamp(0.75rem, 2vh, 1.25rem);
+}
+
+.descripcion-hero {
+    margin-bottom: clamp(1.25rem, 3.5vh, 2.5rem);
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+    color: #d7e0ee;
+}
+
+/* --- Fila de beneficios --- */
+.hero-beneficios {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--sp-4);
+    max-width: 32rem;
+    margin-bottom: clamp(1.25rem, 3.5vh, 2.5rem);
+}
+
+.beneficio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--blanco);
+}
+
+.beneficio svg {
+    width: 34px;
+    height: 34px;
+    color: var(--blanco);
+    transition: transform var(--dur) var(--ease);
+}
+
+.beneficio:hover svg {
+    transform: translateY(-3px) scale(1.06);
+}
+
+/* --- Llamada a la acción --- */
+.hero-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-4);
+}
+
+.check-asesoria {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding-left: var(--sp-2);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: #e6edf7;
+}
+
+.check-asesoria svg {
+    flex-shrink: 0;
+    color: var(--brand-400);
+}
+
+/* --- Imagen a sangre por la derecha --- */
+.hero-image {
+    position: absolute;
+    inset: 0 0 0 41%;
+    z-index: 1;
+    display: flex;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    /* Se funde en el navy por el borde izquierdo en lugar de cortarse en seco. */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%);
+}
+
+
+/* ==========================================================================
+   09. BARRA DE CONFIANZA
+   ========================================================================== */
+.trust-bar {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* Mismo ancho útil que .contenedor, para que quede alineada con el resto. */
+    width: min(100% - (var(--pad-x) * 2), calc(var(--ancho-max) - var(--pad-x) * 2));
+    /* El margen negativo la hace montar sobre la banda oscura del hero.
+       Comparte token con el cálculo de alto del hero para que no se
+       desincronicen si algún día se retoca el solape. Abajo lleva el
+       espaciado estándar de sección, para cuando quede seguida directamente
+       por otra banda (por ejemplo el footer, si no hay secciones de por medio). */
+    margin: calc(var(--trust-solape) * -1) auto var(--sp-seccion);
+    /* Padding pequeño: cada ítem aporta el suyo, así los separadores
+       verticales pueden recorrer toda la altura de la tarjeta. */
+    padding: var(--sp-3);
+    background: linear-gradient(180deg, var(--blanco) 0%, #fbfcfe 100%);
+    border: 1px solid rgba(2, 22, 56, 0.07);
+    border-radius: var(--radio-lg);
+    /* Sombra en tres capas: contacto, elevación y difusión. Da una
+       profundidad mucho más realista que una sombra única. */
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 12px 28px rgba(2, 22, 56, 0.07),
+        0 32px 64px -24px rgba(2, 22, 56, 0.16);
+}
+
+/* Filo superior luminoso: simula que la luz incide desde arriba. */
+.trust-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    margin-inline: var(--sp-10);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+    pointer-events: none;
+}
+
+.trust-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-5);
+    padding: var(--sp-5) var(--sp-6);
+    border-radius: var(--radio-md);
+    text-align: left;
+}
+
+/* Separador degradado entre ítems: se desvanece arriba y abajo, mucho más
+   sutil que una línea recta de borde a borde. */
+.trust-item + .trust-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1px;
+    height: 60%;
+    transform: translateY(-50%);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--gris-200) 25%,
+        var(--gris-200) 75%,
+        transparent
+    );
+}
+
+/* --- Placa del icono --- */
+.trust-icono {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 16px;
+    color: var(--brand-500);
+    background: linear-gradient(145deg,
+        color-mix(in srgb, var(--brand-500) 12%, transparent),
+        color-mix(in srgb, var(--brand-500) 4%, transparent));
+    border: 1px solid color-mix(in srgb, var(--brand-500) 14%, transparent);
+    transition: color var(--dur) var(--ease),
+                background var(--dur) var(--ease),
+                border-color var(--dur) var(--ease),
+                transform var(--dur) var(--ease-out),
+                box-shadow var(--dur) var(--ease);
+}
+
+/* 24px = el mismo tamaño que el viewBox, es decir escala 1:1. Así cada
+   coordenada del icono cae justo sobre un píxel en vez de a mitad de camino,
+   que es lo que hacía que los trazos se vieran borrosos a 27px.
+   El grosor 2 (par, sobre coordenadas enteras) también cae limpio en rejilla. */
+.trust-icono svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+}
+
+/* Al pasar el ratón la placa se rellena de azul y se eleva. */
+.trust-item:hover .trust-icono {
+    color: var(--blanco);
+    background: linear-gradient(145deg, var(--brand-500), var(--brand-700));
+    border-color: transparent;
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 12px 24px color-mix(in srgb, var(--brand-500) 34%, transparent);
+}
+
+/* --- Texto --- */
+.trust-texto strong {
+    display: block;
+    margin-bottom: 3px;
+    font-family: var(--fuente-display);
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: var(--brand-900);
+}
+
+.trust-texto span {
+    display: block;
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    color: var(--gris-500);
+}
+
+
+/* ==========================================================================
+   10. PAQUETES
+   ========================================================================== */
+.seccion-paquetes {
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Adornos de fondo --- */
+.deco {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Retícula de puntos, arriba a la izquierda. */
+.deco--puntos {
+    top: 5.5rem;
+    left: 2.5rem;
+    width: 160px;
+    height: 96px;
+    color: var(--gris-300);
+    background-image: radial-gradient(currentColor 1.5px, transparent 1.5px);
+    background-size: 16px 16px;
+    opacity: 0.65;
+}
+
+/* Dos cuadrados redondeados superpuestos, arriba a la derecha. */
+.deco--formas {
+    top: 3rem;
+    right: 3rem;
+    width: 170px;
+    height: 150px;
+}
+
+.deco--formas::before,
+.deco--formas::after {
+    content: '';
+    position: absolute;
+    border-radius: 24px;
+    background-color: color-mix(in srgb, var(--brand-500) 9%, transparent);
+}
+
+.deco--formas::before {
+    top: 0;
+    right: 0;
+    width: 96px;
+    height: 96px;
+    transform: rotate(12deg);
+}
+
+.deco--formas::after {
+    bottom: 0;
+    right: 62px;
+    width: 74px;
+    height: 74px;
+    transform: rotate(-8deg);
+    background-color: color-mix(in srgb, var(--morado) 8%, transparent);
+}
+
+.grid-paquetes {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-6);
+    align-items: stretch;
+    /* Iguala la altura de todas las filas. En escritorio las tres tarjetas
+       comparten fila, pero al apilarse cada una pasa a su propia fila: sin
+       esto acabarían con alturas distintas. */
+    grid-auto-rows: 1fr;
+}
+
+.tarjeta-paquete {
+    /* Cada tarjeta define --acento y todo lo demás lo hereda de aquí. */
+    display: flex;
+    flex-direction: column;
+
+    /* Formato vertical, como en la referencia. El alto lo marca el contenido
+       y `align-items: stretch` iguala las tres a la más alta. */
+    position: relative;
+    padding: var(--sp-8) clamp(1.5rem, 1.8vw, 2.25rem);
+    background: linear-gradient(180deg, var(--blanco) 0%, #fbfcfe 100%);
+    border: 1px solid rgba(2, 22, 56, 0.07);
+    border-radius: var(--radio-lg);
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 12px 28px rgba(2, 22, 56, 0.06);
+    transition: transform var(--dur) var(--ease),
+                box-shadow var(--dur) var(--ease),
+                border-color var(--dur) var(--ease);
+}
+
+.tarjeta-paquete:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--acento) 32%, transparent);
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 24px 48px color-mix(in srgb, var(--acento) 20%, transparent);
+}
+
+.paquete-header-flex {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-bottom: var(--sp-5);
+}
+
+/* Cuadrado redondeado, igual que las placas de la barra de confianza y del
+   catálogo, pero en color pleno porque aquí identifica al paquete. */
+.icono-paquete {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    color: var(--blanco);
+    background: linear-gradient(145deg,
+        var(--acento),
+        color-mix(in srgb, var(--acento) 80%, #000));
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--acento) 32%, transparent);
+    transition: transform var(--dur) var(--ease-out),
+                box-shadow var(--dur) var(--ease);
+}
+
+.icono-paquete svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.9;
+}
+
+.tarjeta-paquete:hover .icono-paquete {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 14px 28px color-mix(in srgb, var(--acento) 42%, transparent);
+}
+
+/* --- Tarjetas de precios (grid-paquetes): ícono, título y descripción
+   centrados en vez del encabezado en fila usado en otras páginas. --- */
+.grid-paquetes .icono-paquete {
+    margin: 0 auto var(--sp-5);
+    border-radius: 50%;
+}
+
+.grid-paquetes h3 {
+    margin-bottom: var(--sp-3);
+    text-align: center;
+}
+
+.grid-paquetes .desc-paquete {
+    text-align: center;
+}
+
+/* En la referencia la etiqueta comparte el color del paquete, no el gris. */
+.subtitulo-paquete {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--acento);
+}
+
+.tarjeta-paquete h3 { color: var(--acento); }
+
+.desc-paquete {
+    padding-bottom: var(--sp-6);
+    margin-bottom: var(--sp-6);
+    border-bottom: 1px solid var(--gris-200);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+    color: var(--gris-600);
+}
+
+.lista-servicios {
+    display: grid;
+    gap: var(--sp-4);
+    align-content: start;
+}
+
+.lista-servicios li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+    line-height: 1.45;
+    color: var(--gris-700);
+}
+
+/* El check va en una pastilla tenue del color del paquete: se lee mejor que
+   un tic suelto y refuerza la identidad de cada tarjeta. */
+.lista-servicios li svg {
+    box-sizing: content-box;
+    padding: 3px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--acento) 12%, transparent);
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--acento);
+}
+
+/* El `margin-top: auto` absorbe TODO el espacio sobrante de la tarjeta
+   cuadrada en un único punto. Antes se repartía en dos huecos sueltos
+   (tras la descripción y antes del bloque de entrega) y la tarjeta se veía
+   deshilvanada. El recuadro de color cierra la lista y abre el bloque de
+   compra, igual que haría un recuadro de precio. */
+.entrega-paquete {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    margin-top: auto;
+    margin-bottom: var(--sp-5);
+    padding: var(--sp-3) var(--sp-4);
+    border-radius: var(--radio-md);
+    background-color: color-mix(in srgb, var(--acento) 10%, transparent);
+    text-align: center;
+}
+
+.entrega-etiqueta {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--gris-500);
+}
+
+.entrega-valor {
+    font-family: var(--fuente-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--acento);
+}
+
+.btn-paquete {
+    width: 100%;
+    padding-block: var(--sp-4);
+    background-color: var(--acento);
+    color: var(--blanco);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--acento) 30%, transparent);
+}
+
+.btn-paquete:hover {
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--acento) 42%, transparent);
+}
+
+/* --- Tarjeta destacada (la del centro) --- */
+/* El margen negativo la hace sobresalir por arriba y por abajo respecto a
+   las otras dos, sin recurrir a un `transform` que emborronaría el texto
+   y chocaría con la elevación del hover. */
+.tarjeta-paquete.destacada {
+    margin-block: -14px;
+    border: 2px solid var(--acento);
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 20px 44px color-mix(in srgb, var(--acento) 20%, transparent);
+}
+
+.tarjeta-paquete.destacada:hover {
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 28px 56px color-mix(in srgb, var(--acento) 30%, transparent);
+}
+
+/* Distintivo que monta sobre el borde superior de la tarjeta. */
+.badge-popular {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-4);
+    border-radius: var(--radio-pill);
+    background-color: var(--acento);
+    color: var(--blanco);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--acento) 40%, transparent);
+}
+
+/* Temas de color: una sola declaración por tarjeta. */
+.card-verde  { --acento: var(--verde); }
+.card-azul   { --acento: var(--azul); }
+.card-morado { --acento: var(--morado); }
+
+/* --- Respaldo para quien no encaja en ningún paquete --- */
+.paquetes-cta-final {
+    position: relative;
+    z-index: 1;
+    margin-top: var(--sp-12);
+    text-align: center;
+}
+
+.paquetes-cta-final p {
+    margin-bottom: var(--sp-5);
+    font-size: var(--fs-lead);
+    font-weight: 600;
+    color: var(--gris-600);
+}
+
+
+/* ==========================================================================
+   11. TARJETAS DE SERVICIO (portada)
+   ==========================================================================
+   Variante ligera de tarjeta: solo icono, título y una línea de descripción.
+   Las de .tarjeta-porque llevan lista de tres puntos y a seis unidades
+   dejarían la sección desproporcionada. Toda la tarjeta es el enlace.
+   ========================================================================== */
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--sp-6);
+}
+
+.tarjeta-servicio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--sp-8) clamp(1.5rem, 1.8vw, 2rem);
+    background-color: var(--blanco);
+    border: 1px solid rgba(2, 22, 56, 0.08);
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-sm);
+    text-decoration: none;
+    transition: transform var(--dur) var(--ease),
+                border-color var(--dur) var(--ease),
+                box-shadow var(--dur) var(--ease);
+}
+
+.tarjeta-servicio:hover {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--acento) 32%, transparent);
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 18px 36px color-mix(in srgb, var(--acento) 16%, transparent);
+}
+
+.ts-icono {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: var(--sp-5);
+    border-radius: 16px;
+    color: var(--acento);
+    background-color: color-mix(in srgb, var(--acento) 11%, transparent);
+    border: 1px solid color-mix(in srgb, var(--acento) 16%, transparent);
+    transition: color var(--dur) var(--ease),
+                background-color var(--dur) var(--ease),
+                border-color var(--dur) var(--ease),
+                transform var(--dur) var(--ease-out);
+}
+
+/* 24px = escala 1:1 con el viewBox: trazos sobre la rejilla de píxeles. */
+.ts-icono svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+}
+
+.tarjeta-servicio:hover .ts-icono {
+    color: var(--blanco);
+    background-color: var(--acento);
+    border-color: transparent;
+    transform: translateY(-2px) scale(1.05);
+}
+
+.tarjeta-servicio h3 {
+    margin-bottom: var(--sp-3);
+    font-size: 1.2rem;
+    color: var(--brand-900);
+}
+
+.tarjeta-servicio > p {
+    /* Empuja el "Ver servicio" al fondo para alinearlo entre las seis. */
+    flex-grow: 1;
+    margin-bottom: var(--sp-5);
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+    color: var(--gris-600);
+}
+
+.ts-mas {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--acento);
+}
+
+.ts-mas .ico {
+    transition: transform var(--dur) var(--ease);
+}
+
+.tarjeta-servicio:hover .ts-mas .ico {
+    transform: translateX(3px);
+}
+
+.ts--azul   { --acento: var(--azul); }
+.ts--verde  { --acento: var(--verde); }
+.ts--morado { --acento: var(--morado); }
+
+
+/* ==========================================================================
+   11b. CIERRE DE LA PORTADA
+   ========================================================================== */
+.cta-cierre-caja {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(2.5rem, 2rem + 2.5vw, 4rem) clamp(1.5rem, 3vw, 3.5rem);
+    text-align: center;
+    background-color: var(--brand-900);
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-lg);
+}
+
+/* Mismo halo azul que los heros, para que la caja no quede navy plano. */
+.cta-cierre-caja::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(60% 130% at 50% 0%, rgba(0, 92, 230, 0.30), transparent 65%);
+    pointer-events: none;
+}
+
+.cta-cierre-caja > * {
+    position: relative;
+    z-index: 1;
+}
+
+.cta-cierre-caja h2 {
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-h2-sm);
+    color: var(--blanco);
+}
+
+.cta-cierre-caja > p {
+    max-width: 34rem;
+    margin: 0 auto var(--sp-8);
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    color: #c8d3e4;
+    text-wrap: balance;
+}
+
+.cta-cierre-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-4);
+}
+
+/* Botón secundario: solo contorno, para que no compita con el de WhatsApp. */
+.btn--fantasma {
+    color: var(--blanco);
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.btn--fantasma:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+
+/* ==========================================================================
+   11c. CTA CON IMAGEN (producción propia / plotter)
+   --------------------------------------------------------------------------
+   Franja de dos columnas que destaca el equipo de impresión y corte propio
+   con una foto real. Mismo patrón de texto que el resto del sitio (eyebrow +
+   h2 + lista con check), pero alineado a la izquierda en vez de centrado.
+   ========================================================================== */
+.cta-produccion-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, var(--sp-12));
+    align-items: center;
+}
+
+.cta-produccion-texto .eyebrow-puntos { color: var(--brand-500); }
+
+.cta-produccion-texto h2 { margin-bottom: var(--sp-5); }
+
+.cta-produccion-texto > p {
+    margin-bottom: var(--sp-6);
+    font-size: var(--fs-lead);
+    line-height: 1.65;
+    color: var(--gris-600);
+}
+
+.cta-produccion-texto .lista-servicios {
+    margin-bottom: var(--sp-8);
+}
+
+/* --- Imagen --- */
+.cta-produccion-imagen {
+    position: relative;
+}
+
+.cta-produccion-imagen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-xl);
+}
+
+/* Etiqueta flotante sobre la esquina de la foto, mismo lenguaje visual que
+   el badge "Más popular" de paquetes.html. */
+.cta-produccion-etiqueta {
+    position: absolute;
+    left: var(--sp-6);
+    bottom: var(--sp-6);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    padding: var(--sp-2) var(--sp-5);
+    background-color: var(--blanco);
+    border-radius: var(--radio-pill);
+    box-shadow: var(--sombra-lg);
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brand-900);
+}
+
+.cta-produccion-etiqueta svg {
+    width: 16px;
+    height: 16px;
+    color: var(--brand-500);
+}
+
+
+/* ==========================================================================
+   12. PORTAFOLIO
+   ========================================================================== */
+.seccion-portafolio {
+    background-color: var(--brand-900);
+    text-align: center;
+}
+
+.encabezado-portafolio {
+    margin-bottom: var(--sp-10);
+}
+
+.encabezado-portafolio h2 {
+    font-size: var(--fs-h2-sm);
+    color: var(--blanco);
+}
+
+.galeria-trabajos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-10);
+}
+
+.item-galeria {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radio-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.item-galeria img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--dur-lenta) var(--ease-out);
+}
+
+/* Leyenda que aparece al pasar el ratón. */
+.item-galeria figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--sp-6) var(--sp-3) var(--sp-3);
+    background: linear-gradient(to top, rgba(1, 22, 56, 0.92), transparent);
+    color: var(--blanco);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.item-galeria:hover img {
+    transform: scale(1.06);
+}
+
+.item-galeria:hover figcaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.contenedor-btn-centrado {
+    display: flex;
+    justify-content: center;
+}
+
+
+/* ==========================================================================
+   12b. TESTIMONIOS
+   --------------------------------------------------------------------------
+   Tarjetas de reseñas de clientes. Mismo esqueleto que .tarjeta-porque
+   (acento por color, borde inferior, sombra que crece al pasar el ratón),
+   adaptado a cita + estrellas + autor.
+   ========================================================================== */
+.testimonios { background-color: var(--gris-50); }
+
+.grid-testimonios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-6);
+}
+
+.tarjeta-testimonio {
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-8) clamp(1.5rem, 2vw, 2rem);
+    background-color: var(--blanco);
+    border: 1px solid rgba(2, 22, 56, 0.07);
+    border-radius: var(--radio-lg);
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 12px 28px rgba(2, 22, 56, 0.05);
+    transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.tarjeta-testimonio:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 24px 48px color-mix(in srgb, var(--acento) 20%, transparent);
+}
+
+.testimonio-comillas {
+    display: block;
+    margin-bottom: var(--sp-4);
+    color: var(--acento);
+}
+
+.testimonio-comillas svg { width: 30px; height: 30px; }
+
+.testimonio-estrellas {
+    display: flex;
+    gap: 3px;
+    margin-bottom: var(--sp-4);
+    color: var(--estrella);
+}
+
+.testimonio-texto {
+    flex: 1;
+    margin-bottom: var(--sp-6);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    font-style: italic;
+    color: var(--gris-700);
+}
+
+.testimonio-autor {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+    padding-top: var(--sp-5);
+    border-top: 1px solid var(--gris-200);
+}
+
+.testimonio-avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--acento) 14%, transparent);
+    font-family: var(--fuente-display);
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--acento);
+}
+
+.testimonio-autor strong {
+    display: block;
+    font-size: var(--fs-sm);
+    color: var(--brand-900);
+}
+
+.testimonio-autor span {
+    font-size: var(--fs-xs);
+    color: var(--gris-500);
+}
+
+/* Temas de color: una sola declaración por tarjeta, igual que .tp--azul. */
+.t--azul   { --acento: var(--azul); }
+.t--verde  { --acento: var(--verde); }
+.t--morado { --acento: var(--morado); }
+
+
+/* ==========================================================================
+   13. POR QUÉ ELEGIRNOS (+ TRANSICIÓN DIAGONAL HACIA EL FOOTER)
+   ========================================================================== */
+.seccion-porque {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--gris-50);
+    /* Espacio extra abajo para que la cuña diagonal no pise las tarjetas. */
+    padding-bottom: calc(var(--sp-seccion) + 5rem);
+}
+
+/* Dos triángulos superpuestos crean la banda navy con filo azul.
+   El azul va detrás y asoma como una franja paralela sobre el borde del navy. */
+.seccion-porque::before,
+.seccion-porque::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    pointer-events: none;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.seccion-porque::before {
+    width: min(76%, 980px);
+    height: 150px;
+    background-color: var(--brand-500);
+}
+
+/* Mismo color que el footer, que es la banda oscura que va justo debajo. */
+.seccion-porque::after {
+    width: min(70%, 900px);
+    height: 128px;
+    background-color: var(--footer-bg);
+}
+
+/* --- Encabezado --- */
+/* Antetítulo flanqueado por dos puntos, como en la referencia. */
+.eyebrow-puntos {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-xs);
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brand-500);
+}
+
+.eyebrow-puntos::before,
+.eyebrow-puntos::after {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.filo-encabezado {
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: var(--sp-6) auto 0;
+    border-radius: 2px;
+    background-color: var(--brand-500);
+}
+
+/* --- Tarjetas --- */
+.grid-porque {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: var(--sp-6);
+}
+
+.tarjeta-porque {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-8) clamp(1.5rem, 2vw, 2.5rem) var(--sp-10);
+    background-color: var(--blanco);
+    border: 1px solid rgba(2, 22, 56, 0.07);
+    border-radius: var(--radio-lg);
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 12px 28px rgba(2, 22, 56, 0.05);
+    transition: transform var(--dur) var(--ease),
+                box-shadow var(--dur) var(--ease);
+}
+
+.tarjeta-porque:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 1px 2px rgba(2, 22, 56, 0.04),
+        0 24px 48px color-mix(in srgb, var(--acento) 20%, transparent);
+}
+
+/* Barra de acento pegada al canto inferior. */
+.tarjeta-porque::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 5px;
+    background-color: var(--acento);
+}
+
+/* Retícula de puntos en la esquina superior derecha. */
+.tp-puntos {
+    position: absolute;
+    top: var(--sp-6);
+    right: var(--sp-6);
+    width: 56px;
+    height: 44px;
+    color: var(--acento);
+    background-image: radial-gradient(currentColor 1.6px, transparent 1.6px);
+    background-size: 11px 11px;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* Disco del icono, centrado sobre el eje de la tarjeta. */
+.tp-icono {
+    display: grid;
+    place-items: center;
+    width: clamp(92px, 7vw, 112px);
+    aspect-ratio: 1;
+    margin: var(--sp-2) auto var(--sp-8);
+    border-radius: 50%;
+    color: var(--acento);
+    background-color: color-mix(in srgb, var(--acento) 10%, transparent);
+    transition: transform var(--dur) var(--ease-out),
+                background-color var(--dur) var(--ease);
+}
+
+/* 48px = escala 2:1 exacta con el viewBox de 24: trazo nítido. */
+.tp-icono svg {
+    width: 48px;
+    height: 48px;
+    stroke-width: 1.8;
+}
+
+.tarjeta-porque:hover .tp-icono {
+    transform: scale(1.06);
+    background-color: color-mix(in srgb, var(--acento) 16%, transparent);
+}
+
+/* Guion corto de acento sobre el título. */
+.tp-filo {
+    display: block;
+    width: 38px;
+    height: 4px;
+    margin-bottom: var(--sp-4);
+    border-radius: 2px;
+    background-color: var(--acento);
+}
+
+.tarjeta-porque h3 {
+    margin-bottom: var(--sp-4);
+    font-size: 1.3rem;
+    color: var(--brand-900);
+}
+
+.tarjeta-porque > p {
+    padding-bottom: var(--sp-6);
+    margin-bottom: var(--sp-6);
+    border-bottom: 1px solid var(--gris-200);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--gris-600);
+}
+
+.tp-lista {
+    display: grid;
+    gap: var(--sp-4);
+    /* Empuja la lista al fondo para que las tres tarjetas la alineen. */
+    margin-top: auto;
+    align-content: end;
+}
+
+.tp-lista li {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    color: var(--gris-700);
+}
+
+.tp-lista .ico {
+    flex-shrink: 0;
+    color: var(--acento);
+}
+
+/* Temas de color: una sola declaración por tarjeta. */
+.tp--azul   { --acento: var(--azul); }
+.tp--verde  { --acento: var(--verde); }
+.tp--morado { --acento: var(--morado); }
+
+
+/* ==========================================================================
+   14. FOOTER
+   ========================================================================== */
+.footer {
+    position: relative;
+    background-color: var(--footer-bg);
+    color: var(--gris-400);
+    padding-block: var(--sp-16) var(--sp-6);
+}
+
+/* Filo de cuatricromía: guiño al CMYK de imprenta y separación limpia
+   respecto a la banda navy del CTA que va justo encima. */
+.footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--cmyk-c) 0%,
+        var(--brand-500) 24%,
+        var(--morado) 48%,
+        var(--cmyk-m) 74%,
+        var(--cmyk-y) 100%
+    );
+}
+
+/* --- Rejilla superior --- */
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.25fr;
+    gap: var(--sp-10) var(--sp-8);
+}
+
+/* --- Columna de marca --- */
+/* La columna se limita al ancho de su propio texto y centra los tres
+   elementos sobre ese eje común. Así el logo queda centrado respecto al
+   párrafo y a los iconos, en vez de alineado al borde izquierdo. */
+.footer-marca {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 23rem;
+}
+
+/* Al usar el logo recortado, esta altura es la que realmente se ve.
+   Con el PNG original (65% de arte sobre lienzo vacío) hacían falta ~118px
+   para lograr este mismo tamaño aparente. */
+.footer-logo {
+    height: clamp(78px, 7vw, 116px);
+    width: auto;
+    /* El logo es azul sobre transparente: esto lo vuelve blanco puro
+       sin necesidad de un segundo archivo de imagen. */
+    filter: brightness(0) invert(1);
+}
+
+.footer-desc {
+    margin-top: var(--sp-6);
+    font-size: var(--fs-sm);
+    line-height: 1.7;
+    color: var(--gris-400);
+    /* Equilibra el número de palabras por línea en un texto centrado. */
+    text-wrap: balance;
+}
+
+.footer-redes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-4);
+    margin-top: var(--sp-8);
+}
+
+/* Círculos con el color de cada red, como en la referencia. */
+.red {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: var(--acento);
+    background-color: color-mix(in srgb, var(--acento) 12%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--acento) 45%, transparent);
+    transition: background-color var(--dur) var(--ease),
+                color var(--dur) var(--ease),
+                transform var(--dur) var(--ease),
+                box-shadow var(--dur) var(--ease);
+}
+
+.red:hover {
+    color: var(--blanco);
+    background-color: var(--acento);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px color-mix(in srgb, var(--acento) 40%, transparent);
+}
+
+.red--facebook  { --acento: #1877f2; }
+.red--instagram { --acento: #e1306c; }
+.red--whatsapp  { --acento: var(--whatsapp); }
+.red--tiktok    { --acento: #25f4ee; }
+
+/* --- Títulos de columna con subrayado de acento --- */
+.footer-titulo {
+    margin-bottom: var(--sp-6);
+    font-family: var(--fuente-display);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+.footer-titulo::after {
+    content: '';
+    display: block;
+    width: 34px;
+    height: 3px;
+    margin-top: var(--sp-3);
+    border-radius: 2px;
+    background-color: var(--acento);
+}
+
+.col--servicios { --acento: var(--morado); }
+.col--empresa   { --acento: var(--brand-400); }
+.col--contacto  { --acento: var(--estrella); }
+
+/* --- Listas de enlaces con chevron --- */
+.footer-lista li + li { margin-top: var(--sp-4); }
+
+.footer-lista a {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    font-size: var(--fs-sm);
+    color: var(--gris-300);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+}
+
+.footer-lista a .ico {
+    color: var(--acento);
+    transition: transform var(--dur) var(--ease);
+}
+
+.footer-lista a:hover { color: var(--blanco); }
+.footer-lista a:hover .ico { transform: translateX(3px); }
+
+/* --- Datos de contacto --- */
+.footer-datos li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    font-size: var(--fs-sm);
+    line-height: 1.55;
+}
+
+.footer-datos li + li { margin-top: var(--sp-5); }
+
+.footer-datos svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--acento);
+}
+
+.footer-datos a {
+    color: var(--gris-300);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+}
+
+.footer-datos a:hover { color: var(--blanco); }
+
+/* --- Franja de garantías --- */
+.footer-garantias {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: var(--sp-12);
+    padding: var(--sp-8) var(--sp-4);
+    background-color: rgba(255, 255, 255, 0.028);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radio-lg);
+}
+
+.garantia {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    padding-inline: var(--sp-5);
+}
+
+/* Separadores verticales entre garantías (se recolocan en responsive). */
+.garantia + .garantia {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.garantia svg {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    color: var(--acento);
+}
+
+.garantia strong {
+    display: block;
+    margin-bottom: var(--sp-1);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blanco);
+}
+
+.garantia span {
+    font-size: var(--fs-xs);
+    line-height: 1.55;
+    color: var(--gris-400);
+}
+
+.g--morado   { --acento: var(--morado); }
+.g--azul     { --acento: var(--brand-400); }
+.g--amarillo { --acento: var(--estrella); }
+.g--verde    { --acento: var(--verde); }
+
+/* --- Barra inferior --- */
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-5) var(--sp-8);
+    margin-top: var(--sp-12);
+    padding-top: var(--sp-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: var(--fs-xs);
+}
+
+.footer-copy strong {
+    font-weight: 700;
+    color: var(--blanco);
+}
+
+/* Medios de pago: marcas discretas, sin imitar los logotipos oficiales. */
+.footer-pagos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+}
+
+.pago {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.06);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: var(--gris-400);
+    opacity: 0.75;
+    transition: opacity var(--dur) var(--ease);
+}
+
+.footer-pagos:hover .pago { opacity: 1; }
+
+.pago--visa { font-style: italic; }
+.pago--pse  { text-transform: lowercase; }
+
+.pago-mc {
+    display: flex;
+    align-items: center;
+}
+
+.pago-mc i {
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background-color: currentColor;
+    opacity: 0.85;
+}
+
+.pago-mc i + i {
+    margin-left: -4px;
+    opacity: 0.55;
+}
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-4);
+}
+
+.footer-legal a {
+    color: var(--gris-400);
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+}
+
+.footer-legal a:hover { color: var(--blanco); }
+
+.footer-legal li + li::before {
+    content: '|';
+    margin-right: var(--sp-4);
+    color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* ==========================================================================
+   15. PÁGINAS INTERNAS (SERVICIOS Y PAQUETES)
+   --------------------------------------------------------------------------
+   Estilos propios de las páginas individuales en /servicios/ y de
+   paquetes.html. El resto de cada página se arma reutilizando componentes
+   que ya existen en las secciones anteriores (tarjeta-porque,
+   tarjeta-paquete, lista-servicios...).
+   ========================================================================== */
+
+/* --- Migas de pan --- */
+.migas {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-6);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--gris-400);
+}
+
+.migas a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--dur) var(--ease);
+}
+
+.migas a:hover { color: var(--blanco); }
+
+.migas svg { color: var(--gris-400); }
+
+.migas [aria-current] { color: var(--blanco); }
+
+/* --- Encabezado navy de cada página de servicio --- */
+.encabezado-servicio {
+    position: relative;
+    overflow: hidden;
+    /* Fluido en lugar de fijo: acompaña al ritmo del resto de secciones. */
+    padding-block: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+/* Mismo halo azul que el hero de la portada. La banda era navy plano y al
+   lado de la home se notaba apagada; esto le da profundidad usando el azul
+   de marca que ya está en la paleta, sin introducir ningún color nuevo. */
+.encabezado-servicio::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(70% 120% at 8% 40%, rgba(0, 92, 230, 0.22), transparent 62%);
+    pointer-events: none;
+}
+
+.encabezado-servicio > * {
+    position: relative;
+    z-index: 1;
+}
+
+.encabezado-servicio .descripcion-hero {
+    max-width: 42rem;
+    line-height: 1.65;
+}
+
+/* Párrafos de .encabezado-seccion sobre fondo navy (usado en el CTA de
+   cierre de cada página de servicio): el gris oscuro por defecto no
+   contrasta, así que reciben el mismo tono claro que el resto de bandas
+   oscuras del sitio. */
+.hero-dark .encabezado-seccion p {
+    color: #c8d3e4;
+}
+
+.hero-dark .eyebrow-puntos {
+    color: var(--brand-400);
+}
+
+/* Fondo gris intermedio para alternar con las secciones blancas y navy. */
+.seccion-alterna {
+    background-color: var(--gris-50);
+}
+
+/* --- Rejilla de dos columnas: aplicaciones / características --- */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6);
+    align-items: start;
+}
+
+/* Enlace de la página actual dentro de la columna "Servicios" del footer. */
+.footer-lista a[aria-current] { color: var(--blanco); }
+
+/* --- "¿Cómo funciona?": pasos con ícono (paquetes.html) --- */
+.grid-pasos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-8);
+}
+
+.paso {
+    position: relative;
+    text-align: center;
+}
+
+/* Línea punteada que conecta un paso con el siguiente. Su ancho se calcula
+   para llegar exactamente hasta el borde del próximo ícono sin importar
+   cuánto mida cada columna, sumando el hueco (gap) entre ambas. */
+.paso:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 30px;
+    left: calc(50% + 30px);
+    width: calc(100% - 60px + var(--sp-8));
+    border-top: 2px dashed color-mix(in srgb, var(--brand-500) 25%, transparent);
+}
+
+.paso-icono {
+    display: grid;
+    place-items: center;
+    position: relative;
+    z-index: 1;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--sp-5);
+    border-radius: 50%;
+    color: var(--brand-500);
+    background: linear-gradient(145deg,
+        color-mix(in srgb, var(--brand-500) 14%, var(--blanco)),
+        color-mix(in srgb, var(--brand-500) 6%, var(--blanco)));
+    border: 1px solid color-mix(in srgb, var(--brand-500) 16%, transparent);
+}
+
+.paso-icono svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.8;
+}
+
+.paso h3 { margin-bottom: var(--sp-3); }
+
+.paso p {
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--gris-600);
+}
+
+/* --- Preguntas frecuentes: acordeón (paquetes.html) --- */
+.lista-preguntas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-5);
+    align-content: start;
+}
+
+.acordeon {
+    padding: var(--sp-5) var(--sp-6);
+    background-color: var(--blanco);
+    border: 1px solid var(--gris-200);
+    border-radius: var(--radio-md);
+    transition: border-color var(--dur) var(--ease);
+}
+
+.acordeon summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    list-style: none;
+    cursor: pointer;
+    font-family: var(--fuente-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--brand-900);
+}
+
+.acordeon summary::-webkit-details-marker { display: none; }
+
+.acordeon .ico-mas {
+    flex-shrink: 0;
+    color: var(--brand-500);
+    transition: transform var(--dur) var(--ease);
+}
+
+.acordeon[open] { border-color: color-mix(in srgb, var(--brand-500) 30%, transparent); }
+.acordeon[open] .ico-mas { transform: rotate(45deg); }
+
+.acordeon p {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--gris-200);
+    font-size: var(--fs-sm);
+    line-height: 1.6;
+    color: var(--gris-600);
+}
+
+
+/* ==========================================================================
+   16. FORMULARIO DE CONTACTO (contacto.html)
+   ========================================================================== */
+.formulario-contacto {
+    display: grid;
+    gap: var(--sp-5);
+}
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+}
+
+.campo-formulario label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--gris-700);
+}
+
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+    padding: var(--sp-3) var(--sp-4);
+    border: 1px solid var(--gris-200);
+    border-radius: var(--radio-md);
+    background-color: var(--blanco);
+    font-family: inherit;
+    font-size: var(--fs-sm);
+    color: var(--brand-900);
+    transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.campo-formulario textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+    outline: none;
+    border-color: var(--brand-500);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-500) 18%, transparent);
+}
+
+.formulario-contacto .btn {
+    width: 100%;
+    border: none;
+}
+
+/* --- Tarjeta de datos de contacto (contacto.html) --- */
+.lista-datos-contacto li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-4);
+}
+
+.lista-datos-contacto li + li {
+    margin-top: var(--sp-5);
+}
+
+.lista-datos-contacto strong {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--brand-900);
+}
+
+.lista-datos-contacto span,
+.lista-datos-contacto a {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+    color: var(--gris-600);
+    text-decoration: none;
+}
+
+.lista-datos-contacto a:hover { color: var(--brand-500); }
+
+.redes-contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    margin-top: var(--sp-8);
+    padding-top: var(--sp-6);
+    border-top: 1px solid var(--gris-200);
+}
+
+/* --- Mapa de ubicación (contacto.html) --- */
+.mapa-embed {
+    overflow: hidden;
+    border: 1px solid rgba(2, 22, 56, 0.08);
+    border-radius: var(--radio-lg);
+    box-shadow: var(--sombra-lg);
+}
+
+.mapa-embed iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: 0;
+}
+
+
+/* ==========================================================================
+   17. BOTÓN FLOTANTE DE WHATSAPP
+   ========================================================================== */
+.whatsapp-flotante {
+    position: fixed;
+    right: clamp(1rem, 2vw, 1.875rem);
+    bottom: clamp(1rem, 2vw, 1.875rem);
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    color: var(--blanco);
+    background-color: var(--whatsapp);
+    /* Era negro puro, que desentonaba con el azulado del resto de sombras
+       del sitio. Ahora comparte lenguaje: verde propio abajo y azul de la
+       paleta en la difusión. */
+    box-shadow:
+        0 2px 6px rgba(21, 128, 61, 0.24),
+        0 10px 28px rgba(2, 22, 56, 0.22);
+    /* Oculto hasta que el usuario empieza a bajar. */
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: opacity var(--dur) var(--ease),
+                visibility var(--dur) var(--ease),
+                transform var(--dur) var(--ease),
+                background-color var(--dur) var(--ease);
+}
+
+.whatsapp-flotante.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.whatsapp-flotante:hover {
+    background-color: var(--whatsapp-hover);
+    transform: scale(1.08);
+}
+
+/* Anillo de pulso. */
+.whatsapp-flotante::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: var(--whatsapp);
+    opacity: 0.55;
+    animation: pulso 2.4s var(--ease-out) infinite;
+    z-index: -1;
+}
+
+@keyframes pulso {
+    0%   { transform: scale(1);   opacity: 0.55; }
+    70%  { transform: scale(1.6); opacity: 0; }
+    100% { transform: scale(1.6); opacity: 0; }
+}
+
+
+/* ==========================================================================
+   18. ANIMACIONES DE REVELADO
+   ========================================================================== */
+/* El estado oculto se aplica SOLO si main.js ha confirmado que va a animar
+   (añade .js-revelar al <html>). Así, si el JS falla, no carga o el navegador
+   no soporta IntersectionObserver, el contenido se ve igual: nunca se queda
+   una sección invisible por culpa de una animación. */
+.js-revelar [data-revelar] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s var(--ease-out),
+                transform 0.6s var(--ease-out);
+}
+
+.js-revelar [data-revelar].visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Escalonado dentro de una misma rejilla. */
+.js-revelar [data-revelar][style*='--i'] {
+    transition-delay: calc(var(--i) * 90ms);
+}
+
+
+/* ==========================================================================
+   19. RESPONSIVE
+   ========================================================================== */
+
+/* --- ≤1024px: tabletas --- */
+@media (max-width: 1024px) {
+    :root { --nav-h: 80px; }
+
+    /* La imagen del hero pasa a ser un fondo tenue detrás del texto.
+       Al 0.22 y sin velo, los mockups (el mug, los rótulos) competían con
+       el titular y costaba leerlo. Se baja la opacidad y se le añade un
+       velo navy encima, más denso por el centro, que es donde va el texto. */
+    .hero-image {
+        inset: 0;
+        opacity: 0.14;
+    }
+
+    .hero-image img {
+        -webkit-mask-image: none;
+        mask-image: none;
+        /* Desatura un poco para que los colores del mockup no distraigan. */
+        filter: saturate(0.75);
+    }
+
+    .hero-image::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+            180deg,
+            rgba(1, 22, 56, 0.35) 0%,
+            rgba(1, 22, 56, 0.72) 45%,
+            rgba(1, 22, 56, 0.88) 100%
+        );
+    }
+
+    .hero-text { max-width: 40rem; }
+
+    .grid-paquetes,
+    .grid-porque,
+    .grid-testimonios {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 34rem;
+        margin-inline: auto;
+    }
+
+    /* Los servicios son tarjetas más bajas: aguantan dos columnas donde las
+       de paquete ya tendrían que apilarse. */
+    .grid-servicios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-2,
+    .lista-preguntas,
+    .cta-produccion-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* La imagen pasa a ir debajo del texto, a ancho completo. */
+    .cta-produccion-imagen { order: 2; }
+    .cta-produccion-texto  { order: 1; }
+
+    .grid-pasos {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 26rem;
+        margin-inline: auto;
+        gap: var(--sp-10);
+    }
+
+    /* Apilados en una sola columna: la línea horizontal ya no conecta nada. */
+    .paso::after { display: none; }
+
+    /* Apiladas, el margen negativo haría que se solapen entre sí. */
+    .tarjeta-paquete.destacada {
+        margin-block: 0;
+    }
+
+    /* Los adornos de fondo estorban cuando hay poco ancho. */
+    .deco { display: none; }
+
+    .galeria-trabajos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Apilada: el separador pasa de vertical a horizontal. */
+    .trust-bar {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--sp-4);
+    }
+
+    .trust-item { justify-content: flex-start; }
+
+    .trust-item + .trust-item::before {
+        left: var(--sp-6);
+        right: var(--sp-6);
+        top: 0;
+        width: auto;
+        height: 1px;
+        transform: none;
+        background: linear-gradient(
+            to right,
+            transparent,
+            var(--gris-200) 20%,
+            var(--gris-200) 80%,
+            transparent
+        );
+    }
+
+    .footer-top {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Garantías 2x2: el separador vertical solo va en la columna derecha. */
+    .footer-garantias {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--sp-7);
+    }
+
+    .garantia + .garantia { border-left: 0; }
+
+    .garantia:nth-child(even) {
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .seccion-porque::before,
+    .seccion-porque::after { display: none; }
+
+    .seccion-porque { padding-bottom: var(--sp-seccion); }
+}
+
+/* --- ≤1024px: menú móvil ---
+   Por debajo de este ancho los 6 enlaces + el botón ya no caben en una sola
+   fila junto al logo, así que se pasa al panel desplegable. */
+@media (max-width: 1024px) {
+    .nav-container {
+        grid-template-columns: auto 1fr;
+    }
+
+    .nav-toggle { display: flex; }
+
+    /* Panel desplegable a pantalla completa bajo el navbar. */
+    .nav-links {
+        position: fixed;
+        inset: var(--nav-h) 0 auto 0;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 0;
+        padding: var(--sp-4) var(--pad-x) var(--sp-8);
+        background-color: var(--blanco);
+        border-top: 1px solid var(--gris-200);
+        box-shadow: 0 16px 32px rgba(2, 22, 56, 0.12);
+        transform: translateY(-12px);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity var(--dur) var(--ease),
+                    transform var(--dur) var(--ease),
+                    visibility var(--dur) var(--ease);
+    }
+
+    .nav-links.abierto {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-links li { width: 100%; }
+
+    .nav-links a,
+    .nav-dropdown-toggle {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--sp-4) 0;
+        font-size: 1.0625rem;
+        border-bottom: 1px solid var(--gris-100);
+    }
+
+    .nav-links a::after,
+    .nav-dropdown-toggle::after { display: none; }
+
+    /* En el panel móvil el desplegable se comporta como un acordeón: se
+       apila en el flujo normal en vez de flotar sobre el contenido. */
+    .nav-dropdown {
+        position: static;
+        min-width: 0;
+        padding: 0;
+        margin-bottom: var(--sp-2);
+        border: 0;
+        box-shadow: none;
+        transform: none;
+        display: none;
+    }
+
+    .nav-item-dropdown.abierto .nav-dropdown {
+        display: block;
+        /* Anula el translate(-50%, 0) de la versión escritorio: aquí el
+           panel ya no está centrado con left:50%, así que ese desplazamiento
+           lo empujaría fuera de la pantalla. */
+        transform: none;
+    }
+
+    .nav-dropdown a {
+        padding: var(--sp-3) 0 var(--sp-3) var(--sp-5);
+        border-radius: 0;
+        border-bottom: 1px solid var(--gris-100);
+    }
+
+    .nav-dropdown a:hover,
+    .nav-dropdown a[aria-current] {
+        background-color: transparent;
+    }
+
+    /* El botón del navbar se mueve dentro del panel en móvil. */
+    .nav-btn { display: none; }
+
+    .nav-item-movil { display: block; }
+
+    .nav-links .nav-btn-movil {
+        display: flex;
+        margin-top: var(--sp-5);
+        padding: var(--sp-4);
+    }
+
+    /* Bloquea el scroll del fondo mientras el menú está abierto. */
+    body.menu-abierto {
+        overflow: hidden;
+    }
+}
+
+/* --- ≤900px --- */
+@media (max-width: 900px) {
+    .br-desktop { display: none; }
+
+    .galeria-trabajos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* --- ≤640px: móviles --- */
+@media (max-width: 640px) {
+    .mapa-embed iframe { height: 280px; }
+
+    .grid-servicios {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 30rem;
+        margin-inline: auto;
+    }
+
+    /* Los enlaces del pie medían 24px de alto: por debajo de los 44px que
+       necesita un dedo para acertar sin fallar. Se les da altura mínima y
+       algo de padding vertical, y se reduce el margen entre ellos para que
+       la columna no crezca de más. */
+    .footer-lista a,
+    .footer-datos a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    .footer-lista li + li { margin-top: 0; }
+
+    .footer-datos li { min-height: 44px; }
+
+    /* Los legales del pie eran los últimos que quedaban por debajo del
+       tamaño mínimo para tocar. */
+    .footer-legal a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    /* La miga de pan y los datos de contacto del cuerpo también quedaban
+       por debajo: el teléfono y el correo son enlaces que se pulsan de
+       verdad (abren la app de llamadas o el correo), así que necesitan
+       superficie suficiente. */
+    .migas a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+    }
+
+    .lista-datos-contacto a,
+    .redes-contacto a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+    }
+
+    .footer-datos li + li { margin-top: var(--sp-3); }
+
+    /* A dos columnas cada foto se quedaba en 162px: demasiado pequeña para
+       apreciar un trabajo de impresión, que es justo lo que vende aquí.
+       A una columna ocupan todo el ancho y se ven de verdad. */
+    .galeria-trabajos {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-4);
+        max-width: 30rem;
+        margin-inline: auto;
+    }
+
+    .item-galeria {
+        aspect-ratio: 16 / 10;
+    }
+
+    /* Con la foto a tamaño completo la leyenda ya se lee sin pasar el ratón
+       (que en táctil no existe). */
+    .item-galeria figcaption {
+        opacity: 1;
+        transform: none;
+    }
+
+    .cta-cierre-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero {
+        padding-block: var(--sp-10) clamp(5rem, 4rem + 8vw, 7rem);
+        text-align: center;
+    }
+
+    .hero-text { max-width: none; }
+
+    /* El tracking de 2px hacía que el antetítulo no cupiera y partiera en
+       dos líneas mal repartidas. Se reduce cuerpo y tracking para que entre
+       en una sola. */
+    .hero-text .subtitulo {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+    }
+
+    .hero-beneficios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--sp-6) var(--sp-4);
+        max-width: none;
+    }
+
+    /* Las etiquetas de una y dos líneas dejaban las filas con alturas
+       distintas (66px frente a 85px) y los iconos desalineados entre sí.
+       Filas iguales y contenido anclado arriba lo corrige. */
+    .hero-beneficios { grid-auto-rows: 1fr; }
+
+    .beneficio {
+        justify-content: flex-start;
+        gap: var(--sp-2);
+    }
+
+    .beneficio span {
+        font-size: 0.8125rem;
+        line-height: 1.35;
+    }
+
+    .hero-cta { align-items: center; }
+
+    .btn--hero { max-width: none; }
+
+    .check-asesoria {
+        padding-left: 0;
+        justify-content: center;
+        text-align: left;
+    }
+
+    /* En móvil se mantiene icono + texto en fila: es más compacto y legible
+       que apilarlos, y la placa del icono ancla visualmente cada dato. */
+    .trust-item {
+        gap: var(--sp-4);
+        padding: var(--sp-4) var(--sp-3);
+    }
+
+    .trust-icono {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+    }
+
+    .trust-item + .trust-item::before {
+        left: var(--sp-3);
+        right: var(--sp-3);
+    }
+
+    /* --- Footer en una sola columna, centrado --- */
+    .footer-top {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--sp-10);
+        text-align: center;
+    }
+
+    /* La columna de marca ya se centra por defecto; aquí solo se centra
+       ella misma dentro del ancho completo. */
+    .footer-marca { margin-inline: auto; }
+
+    .footer-titulo::after { margin-inline: auto; }
+
+    .footer-lista a { justify-content: center; }
+
+    .footer-datos li {
+        justify-content: center;
+        text-align: left;
+    }
+
+    /* Garantías apiladas: el separador pasa a ser horizontal. */
+    .footer-garantias {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0;
+        padding-block: var(--sp-3);
+    }
+
+    .garantia {
+        padding-block: var(--sp-5);
+    }
+
+    .garantia:nth-child(even) { border-left: 0; }
+
+    .garantia + .garantia {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-pagos,
+    .footer-legal { justify-content: center; }
+}
+
+/* --- ≤480px --- */
+@media (max-width: 480px) {
+    .tarjeta-paquete,
+    .tarjeta-porque {
+        padding: var(--sp-6) var(--sp-5);
+    }
+
+    .paquete-header-flex { gap: var(--sp-3); }
+
+    .icono-paquete { width: 54px; height: 54px; }
+
+    .whatsapp-flotante { width: 54px; height: 54px; }
+
+    .whatsapp-flotante svg { width: 27px; height: 27px; }
+}
+
+
+/* ==========================================================================
+   20. MOVIMIENTO REDUCIDO E IMPRESIÓN
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js-revelar [data-revelar] {
+        opacity: 1;
+        transform: none;
+    }
+
+    .whatsapp-flotante::before { display: none; }
+}
+
+@media print {
+    .navbar,
+    .whatsapp-flotante,
+    .nav-toggle { display: none !important; }
+
+    body { color: #000; background: #fff; }
+
+    .hero-dark,
+    .seccion-portafolio,
+    .footer {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    /* El filo CMYK y el logo invertido no tienen sentido sobre papel. */
+    .footer::before { display: none !important; }
+    .footer-logo { filter: none !important; }
+}
