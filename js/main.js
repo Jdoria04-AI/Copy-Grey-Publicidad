@@ -60,16 +60,24 @@
     /* ======================================================================
        Conversión: se registra cada vez que se abre un wa.me, venga de un
        botón [data-servicio] o del formulario de contacto. Envía el mismo
-       evento a GA4 ("generate_lead") y al Meta Pixel ("Lead"), con el
-       servicio pedido como parámetro. Si js/analytics.js no cargó (o un
-       bloqueador lo impidió), gtag/fbq no existen y no se hace nada.
+       evento a GA4 ("generate_lead") y al Meta Pixel ("Lead") con dos
+       parámetros separados:
+         - servicio: qué pidió la persona     (GA4 servicio / Meta content_name)
+         - origen:   desde dónde lo pidió     (GA4 origen   / Meta content_category)
+       Si js/analytics.js no cargó (o un bloqueador lo impidió), gtag/fbq no
+       existen y no se hace nada.
        ====================================================================== */
-    function registrarConversion(servicio) {
+
+    // Valor de [data-servicio] para los botones que no apuntan a un servicio
+    // concreto. Su mensaje de WhatsApp dice "sus servicios" en lugar de esto.
+    const SERVICIO_GENERAL = 'Consulta general';
+
+    function registrarConversion(servicio, origen) {
         if (typeof window.gtag === 'function') {
-            window.gtag('event', 'generate_lead', { servicio });
+            window.gtag('event', 'generate_lead', { servicio, origen });
         }
         if (typeof window.fbq === 'function') {
-            window.fbq('track', 'Lead', { content_name: servicio });
+            window.fbq('track', 'Lead', { content_name: servicio, content_category: origen });
         }
     }
 
@@ -77,14 +85,22 @@
     /* ======================================================================
        1. Enlaces de WhatsApp
        Convierte cada [data-servicio] en un enlace wa.me con mensaje ya escrito.
+       Atributos de cada botón:
+         data-servicio  servicio pedido (o SERVICIO_GENERAL si no hay uno)
+         data-origen    ubicación del botón en la página (Menú, Footer...)
+         data-mensaje   opcional: texto del mensaje cuando no debe ser el
+                        nombre del servicio
        ====================================================================== */
     function enlacesWhatsApp() {
         const disparadores = $$('[data-servicio]');
         if (!disparadores.length || !CONFIG.telefono) return;
 
         disparadores.forEach((el) => {
-            const servicio = el.dataset.servicio || 'sus servicios';
-            const texto = `${CONFIG.mensajeBase} ${servicio}.`;
+            const servicio = el.dataset.servicio || SERVICIO_GENERAL;
+            const origen = el.dataset.origen || 'Sin origen';
+            const enMensaje = el.dataset.mensaje
+                || (servicio === SERVICIO_GENERAL ? 'sus servicios' : servicio);
+            const texto = `${CONFIG.mensajeBase} ${enMensaje}.`;
 
             el.href = `https://wa.me/${CONFIG.telefono}?text=${encodeURIComponent(texto)}`;
             el.target = '_blank';
@@ -93,9 +109,9 @@
             // `click` cubre clic normal, Ctrl/Cmd+clic, toque y Enter con el
             // teclado; `auxclick` con el botón central (1) cubre la rueda del
             // ratón, que abre el enlace en otra pestaña sin disparar `click`.
-            el.addEventListener('click', () => registrarConversion(servicio));
+            el.addEventListener('click', () => registrarConversion(servicio, origen));
             el.addEventListener('auxclick', (evento) => {
-                if (evento.button === 1) registrarConversion(servicio);
+                if (evento.button === 1) registrarConversion(servicio, origen);
             });
         });
     }
@@ -394,7 +410,12 @@
             lineas.push(mensaje);
 
             const texto = lineas.join(' ');
-            registrarConversion(servicio || 'sus servicios');
+            // "Otro / Consulta general" y la opción vacía se reportan con el
+            // mismo valor que los botones genéricos, para no partir el informe.
+            const servicioReporte = (!servicio || servicio.includes('Consulta general'))
+                ? SERVICIO_GENERAL
+                : servicio;
+            registrarConversion(servicioReporte, 'Formulario de contacto');
             window.open(
                 `https://wa.me/${CONFIG.telefono}?text=${encodeURIComponent(texto)}`,
                 '_blank',
