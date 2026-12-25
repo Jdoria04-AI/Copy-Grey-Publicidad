@@ -537,19 +537,21 @@ button {
     transition: color var(--dur) var(--ease);
 }
 
-/* Subrayado que crece desde el centro. */
+/* Subrayado que crece desde el centro. Se anima con scaleX en lugar de
+   width para que el navegador no recalcule el layout en cada fotograma. */
 .nav-links a::after,
 .nav-dropdown-toggle::after {
     content: '';
     position: absolute;
-    left: 50%;
+    left: 0;
     bottom: 0;
-    width: 0;
+    width: 100%;
     height: 2px;
     background-color: var(--brand-500);
     border-radius: 2px;
-    transform: translateX(-50%);
-    transition: width var(--dur) var(--ease);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--dur) var(--ease);
 }
 
 .nav-links a:hover,
@@ -563,7 +565,7 @@ button {
 .nav-links a[aria-current='true']::after,
 .nav-item-dropdown:hover .nav-dropdown-toggle::after,
 .nav-item-dropdown.abierto .nav-dropdown-toggle::after {
-    width: 100%;
+    transform: scaleX(1);
 }
 
 .nav-btn {

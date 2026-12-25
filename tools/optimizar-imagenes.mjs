@@ -99,8 +99,30 @@ async function procesar({ origen, salida: nombreSalida, anchos, calidad, recorta
   return { antes, despues };
 }
 
+/**
+ * Imagen para compartir (og:image): 1200x630 es la proporción que usan
+ * Facebook y WhatsApp para la tarjeta grande. Se emite en JPEG porque no
+ * todos los rastreadores aceptan WebP, y por debajo de ~300 KB porque
+ * WhatsApp deja la vista previa sin imagen cuando el archivo pesa más.
+ */
+async function imagenParaCompartir() {
+  const entrada = path.join(ASSETS, 'hero-composition.png');
+  const destino = path.join(ASSETS, 'og-image-1200x630.jpg');
+
+  if (!(await pesoDe(entrada))) return;
+
+  await sharp(entrada)
+    .resize({ width: 1200, height: 630, fit: 'cover', position: 'centre' })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toFile(destino);
+
+  console.log(`  ✓ og-image-1200x630.jpg  ${kb(await pesoDe(destino))}\n`);
+}
+
 async function main() {
   console.log(`\nOptimizando imágenes en ${ASSETS}\n`);
+
+  await imagenParaCompartir();
 
   let totalAntes = 0;
   let totalDespues = 0;

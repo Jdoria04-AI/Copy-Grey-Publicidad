@@ -58,6 +58,23 @@
 
 
     /* ======================================================================
+       Conversión: se registra cada vez que se abre un wa.me, venga de un
+       botón [data-servicio] o del formulario de contacto. Envía el mismo
+       evento a GA4 ("generate_lead") y al Meta Pixel ("Lead"), con el
+       servicio pedido como parámetro. Si js/analytics.js no cargó (o un
+       bloqueador lo impidió), gtag/fbq no existen y no se hace nada.
+       ====================================================================== */
+    function registrarConversion(servicio) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'generate_lead', { servicio });
+        }
+        if (typeof window.fbq === 'function') {
+            window.fbq('track', 'Lead', { content_name: servicio });
+        }
+    }
+
+
+    /* ======================================================================
        1. Enlaces de WhatsApp
        Convierte cada [data-servicio] en un enlace wa.me con mensaje ya escrito.
        ====================================================================== */
@@ -72,6 +89,14 @@
             el.href = `https://wa.me/${CONFIG.telefono}?text=${encodeURIComponent(texto)}`;
             el.target = '_blank';
             el.rel = 'noopener noreferrer';
+
+            // `click` cubre clic normal, Ctrl/Cmd+clic, toque y Enter con el
+            // teclado; `auxclick` con el botón central (1) cubre la rueda del
+            // ratón, que abre el enlace en otra pestaña sin disparar `click`.
+            el.addEventListener('click', () => registrarConversion(servicio));
+            el.addEventListener('auxclick', (evento) => {
+                if (evento.button === 1) registrarConversion(servicio);
+            });
         });
     }
 
@@ -369,6 +394,7 @@
             lineas.push(mensaje);
 
             const texto = lineas.join(' ');
+            registrarConversion(servicio || 'sus servicios');
             window.open(
                 `https://wa.me/${CONFIG.telefono}?text=${encodeURIComponent(texto)}`,
                 '_blank',
