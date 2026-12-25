@@ -2444,7 +2444,6 @@ button {
     margin: var(--sp-6) 0;
     padding: var(--sp-6);
     border: 1px solid var(--gris-200);
-    border-left: 4px solid var(--brand-500);
     border-radius: var(--radio-md);
     background-color: var(--gris-50);
     list-style: none;
