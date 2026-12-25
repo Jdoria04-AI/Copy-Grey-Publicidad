@@ -1,0 +1,13 @@
+{
+  "name": "copy-grey-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de Copy Grey Publicidad. Sitio estático: no necesita build para funcionar.",
+  "scripts": {
+    "optimizar-imagenes": "node tools/optimizar-imagenes.mjs",
+    "dev": "npx --yes serve -l 5173 ."
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}
