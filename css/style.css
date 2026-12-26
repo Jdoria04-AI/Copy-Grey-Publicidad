@@ -2523,6 +2523,9 @@ button {
     flex-shrink: 0;
     width: clamp(88px, 8vw, 120px);
     height: auto;
+    /* Mismo truco que .footer-logo: el logo es azul y aquí el fondo
+       también es azul oscuro, así que se vuelve invisible sin esto. */
+    filter: brightness(0) invert(1);
 }
 
 .cta-cierre-horizontal .cta-cierre-texto {
