@@ -2530,6 +2530,12 @@ button {
     min-width: 0;
 }
 
+/* La caja es navy pero la sección ya no es .hero-dark, así que el titular
+   heredaba el gris casi negro de los h2 y no se leía. Mismos tonos que
+   las bandas oscuras del resto del sitio. */
+.cta-cierre-horizontal .cta-cierre-texto h2 { color: var(--blanco); }
+.cta-cierre-horizontal .resalto-azul { color: var(--brand-400); }
+
 .cta-cierre-horizontal .cta-cierre-texto p {
     margin: 0;
     color: #c8d3e4;
