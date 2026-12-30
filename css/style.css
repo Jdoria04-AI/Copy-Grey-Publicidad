@@ -3479,6 +3479,21 @@ button {
     object-position: right center;
 }
 
+/* Fondo provisional mientras no hay foto del servicio. */
+.onda-marcador {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--brand-500);
+    background: radial-gradient(circle at 66% 45%, #ffffff, #dbe8ff 55%, #a9c8ff);
+}
+
+.onda-marcador svg {
+    width: clamp(110px, 17vw, 330px);
+    height: auto;
+    stroke-width: 1;
+}
+
 .onda-formas { display: none; }
 .encabezado--onda > .onda-movil {
     position: absolute;
@@ -3530,6 +3545,9 @@ button {
         margin: 0;
         aspect-ratio: auto;
     }
+
+    /* Centra el ícono en la parte visible, a la derecha de la curva. */
+    .onda-marcador { padding: 0 0 4vw 34%; }
 
     .encabezado--onda > .onda-formas {
         display: block;
