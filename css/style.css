@@ -2376,6 +2376,28 @@ button {
     opacity: 0.9;
 }
 
+/* Foto real: cuando el <div class="foto-marcador"> se reemplaza por una
+   <img> o <picture>, estas reglas hacen que la foto llene el marco que
+   ya trae el contenedor padre (radio, sombra, aspect-ratio) sin
+   deformarse, igual en el encabezado, las tarjetas de tipos de trabajo
+   y las de aplicaciones/características. */
+.encabezado-servicio-imagen picture,
+.tp-foto picture,
+.paquete-foto picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.encabezado-servicio-imagen img,
+.tp-foto img,
+.paquete-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 /* --- Encabezado de servicio dividido (texto + foto) --- */
 .encabezado-servicio-grid {
     display: grid;
