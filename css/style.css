@@ -3454,6 +3454,13 @@ button {
 .encabezado--onda .migas { display: none; }
 .encabezado--onda .encabezado-servicio-grid { grid-template-columns: minmax(0, 1fr); }
 
+.hero--onda h1 .resalto-azul {
+    background: linear-gradient(90deg, #5a9bff, #1670ff 60%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
 .encabezado--onda h1 .resalto-azul {
     display: block;
     width: fit-content;
@@ -3513,8 +3520,8 @@ button {
         bottom: -4px;
         background-color: var(--brand-400);
     }
-    /* Estamos dentro de Servicios: queda marcado como sección activa. */
-    .pagina-onda .nav-dropdown-toggle::after { transform: scaleX(1); }
+    /* En las páginas de servicio, "Servicios" queda marcado como activo. */
+    .pagina-onda .nav-item-dropdown:has(a[aria-current]) .nav-dropdown-toggle::after { transform: scaleX(1); }
 }
 
 @media (min-width: 1280px) {
@@ -3558,6 +3565,38 @@ button {
     }
 
     .encabezado--onda > .onda-movil { display: none; }
+
+    /* --- Portada --- Igual que arriba, pero conservando el alto calculado
+       para que la barra de confianza entre en la primera pantalla. */
+    .hero--onda {
+        margin-top: calc(var(--nav-h) * -1);
+        min-height: calc(100svh - var(--trust-h) + var(--trust-solape) - var(--fold-aire));
+        padding-top: calc(var(--nav-h) + clamp(1rem, 3vh, 2.5rem));
+        padding-bottom: clamp(5.5rem, 11vh, 7rem);
+        background: linear-gradient(90deg, #010d26, #011a45 55%, #04214f);
+    }
+
+    .hero--onda .hero-container { z-index: 3; }
+    .hero--onda .hero-text { max-width: min(44vw, 44rem); }
+
+    .hero--onda .hero-image {
+        z-index: 0;
+        inset: var(--nav-h) 0 0 36%;
+    }
+
+    .hero--onda .hero-image img {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .hero--onda .onda-formas {
+        display: block;
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
 }
 
 

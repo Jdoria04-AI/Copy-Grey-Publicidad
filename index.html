@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
 
-    <link rel="stylesheet" href="css/style.css?v=20261229c">
+    <link rel="stylesheet" href="css/style.css?v=20261229d">
 
     <!-- Analítica: Google Analytics 4 + Meta Pixel (IDs en js/analytics.js) -->
     <script src="js/analytics.js" defer></script>
@@ -72,7 +72,7 @@
     }
     </script>
 </head>
-<body>
+<body class="pagina-onda">
 
     <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
 
@@ -169,7 +169,7 @@
         <!-- =========================================================
              1. HERO
         ========================================================== -->
-        <section id="inicio" class="hero hero-dark">
+        <section id="inicio" class="hero hero--onda hero-dark">
             <div class="hero-container">
                 <div class="hero-text">
                     <span class="subtitulo">Soluciones de impresión y publicidad</span>
@@ -222,12 +222,35 @@
 
             <div class="hero-image" aria-hidden="true">
                 <picture>
+                    <!-- Escritorio: misma foto con la mesa extendida a la izquierda,
+                         para llenar el espacio bajo la curva. -->
+                    <source media="(min-width: 1280px)" type="image/webp" sizes="64vw"
+                            srcset="assets/hero-composition-ancho-1200.webp 1200w, assets/hero-composition-ancho-1720.webp 1720w">
                     <source type="image/webp" sizes="(max-width: 1024px) 100vw, 54vw"
                             srcset="assets/hero-composition-1000.webp 1000w, assets/hero-composition-1600.webp 1600w">
                     <img src="assets/hero-composition.png" alt="" width="1492" height="1054"
                          fetchpriority="high" decoding="async">
                 </picture>
             </div>
+
+            <!-- Curvas decorativas (escritorio) -->
+            <svg class="onda-formas" viewBox="0 0 1910 838" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="onda-navy" x1="0" y1="0" x2="1" y2="0.25">
+                        <stop offset="0" stop-color="#010d26"/><stop offset="0.55" stop-color="#011a45"/><stop offset="1" stop-color="#003a99"/>
+                    </linearGradient>
+                    <linearGradient id="onda-cinta" x1="0.8" y1="0" x2="0.2" y2="1">
+                        <stop offset="0" stop-color="#003a99" stop-opacity="0.55"/><stop offset="0.3" stop-color="#0a4fc4"/><stop offset="1" stop-color="#1670ff"/>
+                    </linearGradient>
+                    <linearGradient id="onda-azul" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0" stop-color="#1670ff"/><stop offset="1" stop-color="#005ce6"/>
+                    </linearGradient>
+                </defs>
+                <path fill="url(#onda-navy)" d="M0,0 H1128 C1010,125 968,285 928,450 C890,610 800,740 640,802 L640,838 H0 Z"/>
+                <path fill="url(#onda-cinta)" d="M1050,0 H1130 C1012,125 970,285 930,450 C892,610 802,740 642,802 C760,730 830,600 868,455 C912,290 940,130 1050,0 Z"/>
+                <path fill="url(#onda-azul)" d="M1300,826 C1560,812 1770,765 1910,672 V838 H1300 Z"/>
+                <path fill="#fff" d="M0,839 C300,784 600,762 850,768 C1200,778 1500,850 1910,780 V839 Z"/>
+            </svg>
         </section>
 
         <!-- =========================================================
@@ -733,6 +756,6 @@
         <svg class="ico" width="30" height="30" aria-hidden="true"><use href="#ico-wa"/></svg>
     </a>
 
-    <script src="js/main.js?v=20261229c" defer></script>
+    <script src="js/main.js?v=20261229d" defer></script>
 </body>
 </html>
