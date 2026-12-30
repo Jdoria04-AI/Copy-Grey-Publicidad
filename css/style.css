@@ -2403,7 +2403,7 @@ button {
    una máquina cuyo panel de control está en el borde derecho de la toma),
    esta clase reubica el recorte para no cortarlo. Agrégala al <img>. */
 .obj-pos-derecha {
-    object-position: 100% center !important;
+    object-position: 83% center !important;
 }
 
 /* --- Encabezado de servicio dividido (texto + foto) --- */
