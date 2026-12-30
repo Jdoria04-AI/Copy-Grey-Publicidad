@@ -3434,18 +3434,9 @@ button {
 
 /* ==========================================================================
    19b. ENCABEZADO CON ONDAS (servicios con foto a sangre)
-   Se activa con class="pagina-onda" en <body> y "encabezado--onda" en el
-   <section>. Va después del responsive para poder ajustar el navbar.
+   Se activa con class="encabezado--onda" en el <section> (servicios) o
+   "hero--onda" (portada).
    ========================================================================== */
-.pagina-onda .navbar {
-    background-color: var(--brand-900);
-    box-shadow: none;
-    transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-
-.pagina-onda .logo { filter: brightness(0) invert(1); }
-.pagina-onda .nav-toggle { color: var(--blanco); }
-
 .encabezado--onda {
     padding-block: var(--sp-8) 0;
     background: linear-gradient(100deg, #010d26, #011a45 60%, #04214f);
@@ -3510,31 +3501,16 @@ button {
     height: clamp(24px, 6vw, 60px);
 }
 
-@media (min-width: 1025px) {
-    .pagina-onda .nav-links > li > a,
-    .pagina-onda .nav-dropdown-toggle { color: var(--blanco); }
-    .pagina-onda .nav-dropdown-toggle .ico-caret { color: inherit; }
-    .pagina-onda .nav-links > li > a::after,
-    .pagina-onda .nav-dropdown-toggle::after {
-        height: 4px;
-        bottom: -4px;
-        background-color: var(--brand-400);
-    }
-    /* En las páginas de servicio, "Servicios" queda marcado como activo. */
-    .pagina-onda .nav-item-dropdown:has(a[aria-current]) .nav-dropdown-toggle::after { transform: scaleX(1); }
-}
-
 @media (min-width: 1280px) {
-    /* El navbar flota sobre las curvas y se vuelve sólido al bajar. */
-    .pagina-onda .navbar:not(.navbar--scrolled) { background-color: transparent; }
-
+    /* La sección empieza por detrás del navbar (blanco y opaco), por eso el
+       margen negativo: las curvas asoman justo debajo de él. */
     .encabezado--onda {
         display: grid;
         align-items: center;
         margin-top: calc(var(--nav-h) * -1);
         /* 36.1vw es el alto de la foto (71vw de ancho): así entra completa. */
         min-height: max(calc(var(--nav-h) + 36.1vw), 580px);
-        padding-block: calc(var(--nav-h) + var(--sp-2)) clamp(3rem, 5vw, 6rem);
+        padding-block: calc(var(--nav-h) + var(--sp-5)) clamp(3rem, 5vw, 6rem);
         background: linear-gradient(90deg, #010d26, #011a45 55%, #04214f);
     }
 
