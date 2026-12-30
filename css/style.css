@@ -2482,12 +2482,23 @@ button {
 /* --- Tarjetas "tipos de trabajo" con foto arriba --- */
 .tp-foto {
     position: relative;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     /* Margen negativo: la foto sangra hasta el borde de la tarjeta aunque
        esta tenga padding, y queda redondeada solo arriba. */
     margin: calc(var(--sp-8) * -1) calc(clamp(1.5rem, 2vw, 2.5rem) * -1) var(--sp-6);
     border-radius: var(--radio-lg) var(--radio-lg) 0 0;
     overflow: hidden;
+}
+
+/* En la variante con foto, la rayita de acento y la línea bajo el
+   párrafo ya no hacen falta: la foto es la que separa el bloque. */
+.tarjeta-porque:has(.tp-foto) .tp-filo {
+    display: none;
+}
+
+.tarjeta-porque:has(.tp-foto) > p {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
 .tp-foto-badge {
