@@ -1175,6 +1175,7 @@ button {
 .lista-servicios {
     display: grid;
     gap: var(--sp-4);
+    margin-bottom: var(--sp-6);
     align-content: start;
 }
 
@@ -3766,6 +3767,9 @@ button {
     list-style: none;
     border-top: 1px solid rgba(150, 190, 255, 0.28);
 }
+
+/* Aire bajo el menú fijo al llegar a la tarjeta, con su etiqueta visible. */
+.grid-paquetes .tarjeta-paquete { scroll-margin-top: 3.5rem; }
 
 .arco-paquetes a {
     display: flex;
