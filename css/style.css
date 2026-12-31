@@ -3686,6 +3686,140 @@ button {
 
 
 /* ==========================================================================
+   19c. ENCABEZADO CON ARCO (paquetes.html)
+   La foto ocupa la derecha y una cinta azul curva la separa del texto.
+   ========================================================================== */
+.encabezado--arco {
+    padding-block: var(--sp-8) 0;
+    background: linear-gradient(100deg, #010d26, #011a4d 60%, #0238a0);
+}
+
+.arco-lugar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-bottom: var(--sp-4);
+    padding: 0.55rem 1.1rem 0.55rem 0.85rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--blanco);
+    background-color: rgba(20, 84, 200, 0.45);
+    border: 1px solid rgba(80, 145, 255, 0.35);
+    border-radius: var(--radio-pill);
+}
+
+.arco-lugar svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.encabezado--arco h1 { margin-bottom: var(--sp-5); }
+
+.encabezado--arco h1 .resalto-azul {
+    display: block;
+    width: fit-content;
+    background: linear-gradient(90deg, #0a5cff, #2b86ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.encabezado--arco .descripcion-hero { margin-bottom: var(--sp-8); }
+
+.arco-botones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-6);
+}
+
+.arco-mas {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-4);
+    font-weight: 700;
+    color: var(--blanco);
+    text-decoration: none;
+}
+
+.arco-circulo {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.arco-circulo svg { width: 22px; height: 22px; }
+
+.arco-mas:hover .arco-circulo {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--blanco);
+}
+
+.arco-foto { display: block; margin-top: var(--sp-8); }
+.arco-foto img { display: block; width: 100%; height: auto; }
+.arco-formas { display: none; }
+
+@media (max-width: 1024px) {
+    /* El mismo arco, hecho con el borde redondeado de la foto. */
+    .arco-foto {
+        aspect-ratio: 5 / 4;
+        overflow: hidden;
+        border: solid #0066ff;
+        border-width: 10px 0 0 10px;
+        border-radius: 42% 0 0 0 / 100% 0 0 0;
+    }
+    .arco-foto img { height: 100%; object-fit: cover; object-position: right bottom; }
+}
+
+@media (min-width: 1025px) {
+    .encabezado--arco {
+        display: grid;
+        align-items: center;
+        /* 571/1448: la proporción del diseño, para que foto y curva calcen. */
+        min-height: 39.4vw;
+        padding-block: var(--sp-8);
+    }
+
+    .encabezado--arco > .contenedor { z-index: 2; width: 100%; }
+    .arco-texto { max-width: min(41vw, 42rem); }
+
+    .encabezado--arco > .arco-foto {
+        position: absolute;
+        z-index: 0;
+        inset: 0 0 0 auto;
+        width: 53.04%;
+        margin: 0;
+    }
+
+    .arco-foto img { height: 100%; object-fit: cover; object-position: right bottom; }
+
+    .encabezado--arco > .arco-formas {
+        display: block;
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .arco-lugar { padding: 0.5rem 0.9rem 0.5rem 0.7rem; font-size: 0.8125rem; }
+    .arco-botones { justify-content: center; }
+}
+
+@media (min-width: 1025px) and (max-width: 1365px) {
+    .encabezado--arco h1 { font-size: 3rem; }
+    .encabezado--arco .descripcion-hero { font-size: 1rem; margin-bottom: var(--sp-6); }
+    .arco-circulo { width: 48px; height: 48px; }
+    .arco-botones { flex-wrap: nowrap; gap: var(--sp-4); }
+    .encabezado--arco .btn--hero { gap: var(--sp-2); padding: 0.95rem 1.2rem; font-size: 0.9375rem; }
+    .arco-mas { gap: var(--sp-3); }
+}
+
+
+/* ==========================================================================
    20. MOVIMIENTO REDUCIDO E IMPRESIÓN
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
