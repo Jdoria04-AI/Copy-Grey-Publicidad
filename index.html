@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
 
-    <link rel="stylesheet" href="css/style.css?v=20261229e">
+    <link rel="stylesheet" href="css/style.css?v=20261230a">
 
     <!-- Analítica: Google Analytics 4 + Meta Pixel (IDs en js/analytics.js) -->
     <script src="js/analytics.js" defer></script>
@@ -222,13 +222,13 @@
 
             <div class="hero-image" aria-hidden="true">
                 <picture>
-                    <!-- Escritorio: misma foto con la mesa extendida a la izquierda,
-                         para llenar el espacio bajo la curva. -->
-                    <source media="(min-width: 1280px)" type="image/webp" sizes="64vw"
-                            srcset="assets/hero-composition-ancho-1200.webp 1200w, assets/hero-composition-ancho-1720.webp 1720w">
-                    <source type="image/webp" sizes="(max-width: 1024px) 100vw, 54vw"
-                            srcset="assets/hero-composition-1000.webp 1000w, assets/hero-composition-1600.webp 1600w">
-                    <img src="assets/hero-composition.png" alt="" width="1492" height="1054"
+                    <!-- Escritorio: versión con el piso extendido hacia abajo,
+                         para que llegue hasta la barra de confianza. -->
+                    <source media="(min-width: 1025px)" type="image/webp" sizes="(min-width: 1280px) 72vw, 78vw"
+                            srcset="assets/gf-portada-1200.webp 1200w, assets/gf-portada-1890.webp 1890w">
+                    <source type="image/webp" sizes="100vw"
+                            srcset="assets/gf-hero-1000.webp 1000w, assets/gf-hero-1600.webp 1600w">
+                    <img src="assets/gf-hero.jpg" alt="" width="1600" height="704"
                          fetchpriority="high" decoding="async">
                 </picture>
             </div>
@@ -756,6 +756,6 @@
         <svg class="ico" width="30" height="30" aria-hidden="true"><use href="#ico-wa"/></svg>
     </a>
 
-    <script src="js/main.js?v=20261229e" defer></script>
+    <script src="js/main.js?v=20261230a" defer></script>
 </body>
 </html>

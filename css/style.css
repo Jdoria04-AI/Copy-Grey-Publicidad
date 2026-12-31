@@ -3541,12 +3541,19 @@ button {
     }
 
     .encabezado--onda > .onda-movil { display: none; }
+}
 
-    /* --- Portada --- Igual que arriba, pero conservando el alto calculado
-       para que la barra de confianza entre en la primera pantalla. */
+/* --- Portada --- Igual que arriba, pero conservando el alto calculado para
+   que la barra de confianza entre en la primera pantalla. */
+@media (min-width: 1025px) {
     .hero--onda {
+        --foto-w: 78vw;
         margin-top: calc(var(--nav-h) * -1);
-        min-height: calc(100svh - var(--trust-h) + var(--trust-solape) - var(--fold-aire));
+        /* El tope evita que en pantallas muy altas quede hueco bajo la foto. */
+        min-height: min(
+            calc(100svh - var(--trust-h) + var(--trust-solape) - var(--fold-aire)),
+            calc(var(--nav-h) + var(--foto-w) * 0.509 + var(--trust-solape) - 20px)
+        );
         padding-top: calc(var(--nav-h) + clamp(1rem, 3vh, 2.5rem));
         padding-bottom: clamp(5.5rem, 11vh, 7rem);
         background: linear-gradient(90deg, #010d26, #011a45 55%, #04214f);
@@ -3554,13 +3561,19 @@ button {
 
     .hero--onda .hero-container { z-index: 3; }
     .hero--onda .hero-text { max-width: min(44vw, 44rem); }
+    .hero--onda .hero-beneficios { max-width: min(40vw, 32rem); column-gap: var(--sp-2); }
 
+    /* La foto manda por ancho y nunca se recorta a los lados, así el plotter
+       sale entero. Lo que falte por debajo lo tapa la barra de confianza. */
     .hero--onda .hero-image {
         z-index: 0;
-        inset: var(--nav-h) 0 0 36%;
+        inset: var(--nav-h) 0 0 auto;
+        width: var(--foto-w);
+        background-color: #b9c3da;
     }
 
     .hero--onda .hero-image img {
+        height: auto;
         -webkit-mask-image: none;
         mask-image: none;
     }
@@ -3573,6 +3586,10 @@ button {
         width: 100%;
         height: 100%;
     }
+}
+
+@media (min-width: 1280px) {
+    .hero--onda { --foto-w: 72vw; }
 }
 
 
