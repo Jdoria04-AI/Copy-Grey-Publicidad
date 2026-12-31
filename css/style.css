@@ -3569,13 +3569,14 @@ button {
         z-index: 0;
         inset: var(--nav-h) 0 0 auto;
         width: var(--foto-w);
-        background-color: #b9c3da;
+        background-color: #708ac2;
     }
 
     .hero--onda .hero-image img {
         height: auto;
-        -webkit-mask-image: none;
-        mask-image: none;
+        /* Se funde con el color del piso si la ventana es angosta y alta. */
+        -webkit-mask-image: linear-gradient(#000 78%, transparent);
+        mask-image: linear-gradient(#000 78%, transparent);
     }
 
     .hero--onda .onda-formas {
