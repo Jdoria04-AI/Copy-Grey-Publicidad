@@ -427,67 +427,68 @@
 
 
     /* ======================================================================
-       Carrusel del encabezado de la portada. La barra de progreso de la
-       pestaña activa es la que marca el tiempo (animación hero-avance en el
-       CSS): al terminar, pasa a la siguiente foto. Se detiene mientras el
-       cursor o el foco están sobre el texto, y del todo con el botón.
+       Carrusel del encabezado de la portada: cambia solo cada SEGUNDOS.
+       Espera mientras el cursor o el foco están sobre el texto, y deja de
+       avanzar solo cuando la persona elige una foto (punto o deslizando).
        ====================================================================== */
     function carruselHero() {
         const hero = $('[data-carrusel]');
         if (!hero) return;
 
+        const SEGUNDOS = 6;
         const textos = $$('.hero-slide', hero);
         const fotos  = $$('.hero-foto', hero);
-        const tabs   = $$('.hero-tab', hero);
+        const puntos = $$('.hero-punto', hero);
         const zona   = $('.hero-text', hero);
-        const pausa  = $('.hero-pausa', hero);
         let actual = 0;
+        let reloj  = null;
+        let automatico = !prefiereMenosMovimiento();
 
         function mostrar(n) {
-            actual = (n + tabs.length) % tabs.length;
-            [textos, fotos, tabs].forEach((grupo) =>
+            actual = (n + puntos.length) % puntos.length;
+            [textos, fotos, puntos].forEach((grupo) =>
                 grupo.forEach((el, i) => el.classList.toggle('activo', i === actual)));
-            tabs.forEach((tab, i) => {
-                if (i === actual) tab.setAttribute('aria-current', 'true');
-                else tab.removeAttribute('aria-current');
+            puntos.forEach((punto, i) => {
+                if (i === actual) punto.setAttribute('aria-current', 'true');
+                else punto.removeAttribute('aria-current');
             });
         }
 
-        function marchar(si) {
-            hero.classList.toggle('en-marcha', si);
-            hero.classList.toggle('detenido', !si);
-            pausa.setAttribute('aria-label', si ? 'Pausar el cambio de imágenes' : 'Reanudar el cambio de imágenes');
+        function parar() { clearInterval(reloj); }
+
+        function andar() {
+            parar();
+            if (automatico) reloj = setInterval(() => mostrar(actual + 1), SEGUNDOS * 1000);
         }
 
-        const esperar = (si) => () => hero.classList.toggle('en-espera', si);
+        function elegir(n) {
+            automatico = false;
+            parar();
+            mostrar(n);
+        }
 
-        tabs.forEach((tab, i) => {
-            tab.addEventListener('click', () => mostrar(i));
-            tab.addEventListener('animationend', () => mostrar(actual + 1));
-        });
-        pausa.addEventListener('click', () => marchar(!hero.classList.contains('en-marcha')));
+        puntos.forEach((punto, i) => punto.addEventListener('click', () => elegir(i)));
 
-        zona.addEventListener('mouseenter', esperar(true));
-        zona.addEventListener('mouseleave', esperar(false));
-        zona.addEventListener('focusin', (e) => {
-            if (e.target.matches(':focus-visible')) esperar(true)();
-        });
-        zona.addEventListener('focusout', esperar(false));
+        // Solo con ratón: en táctil no hay "salir" y se quedaría parado.
+        zona.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') parar(); });
+        zona.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') andar(); });
+        zona.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) parar(); });
+        zona.addEventListener('focusout', andar);
+        document.addEventListener('visibilitychange', () => (document.hidden ? parar() : andar()));
 
         // Deslizar con el dedo.
-        let x0 = null, y0 = null;
+        let x0 = 0, y0 = 0;
         hero.addEventListener('touchstart', (e) => {
-            x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+            x0 = e.touches[0].clientX;
+            y0 = e.touches[0].clientY;
         }, { passive: true });
         hero.addEventListener('touchend', (e) => {
-            if (x0 === null) return;
             const dx = e.changedTouches[0].clientX - x0;
             const dy = e.changedTouches[0].clientY - y0;
-            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(actual + (dx < 0 ? 1 : -1));
-            x0 = null;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) elegir(actual + (dx < 0 ? 1 : -1));
         });
 
-        marchar(!prefiereMenosMovimiento());
+        andar();
     }
 
 

@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
 
-    <link rel="stylesheet" href="css/style.css?v=20261230g">
+    <link rel="stylesheet" href="css/style.css?v=20261230h">
 
     <!-- Analítica: Google Analytics 4 + Meta Pixel (IDs en js/analytics.js) -->
     <script src="js/analytics.js" defer></script>
@@ -175,6 +175,7 @@
                     <!-- Carrusel: cada .hero-slide va con la .hero-foto de su misma posición. -->
                     <div class="hero-slides">
                         <div class="hero-slide activo">
+                            <p class="hero-servicio">Impresión Digital Gran Formato</p>
                             <h1 class="hero-titulo">Imprime fuerza <br>en <span class="resalto-azul">tu marca</span></h1>
                             <p class="descripcion-hero">Pendones, avisos y vallas a todo color, para que te vean desde lejos.</p>
                             <div class="hero-cta">
@@ -186,37 +187,35 @@
                             </div>
                         </div>
                         <div class="hero-slide">
-                            <h2 class="hero-titulo">Viste a tu equipo <br>con <span class="resalto-azul">tu marca</span></h2>
-                            <p class="descripcion-hero">Camisetas y uniformes estampados con tu logo, listos para usar.</p>
+                            <p class="hero-servicio">Impresión Digital Láser</p>
+                            <h2 class="hero-titulo">Presenta mejor <br><span class="resalto-azul">tu marca</span></h2>
+                            <p class="descripcion-hero">Tarjetas, volantes y papelería corporativa con acabado profesional.</p>
                             <div class="hero-cta">
-                                <a href="#" class="btn btn--whatsapp btn--hero" data-servicio="Estampados" data-origen="Encabezado">
+                                <a href="#" class="btn btn--whatsapp btn--hero" data-servicio="Impresión Digital Láser" data-origen="Encabezado">
                                     <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#ico-wa"/></svg>
                                     Cotizar por WhatsApp
                                 </a>
-                                <a href="servicios/estampados.html" class="hero-enlace">Ver servicio <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-chevron"/></svg></a>
+                                <a href="servicios/impresion-digital-laser.html" class="hero-enlace">Ver servicio <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-chevron"/></svg></a>
                             </div>
                         </div>
                         <div class="hero-slide">
-                            <h2 class="hero-titulo">Regala detalles <br>con <span class="resalto-azul">tu marca</span></h2>
-                            <p class="descripcion-hero">Mugs, termos y gorras personalizados para clientes, equipos y eventos.</p>
+                            <p class="hero-servicio">Encuadernación</p>
+                            <h2 class="hero-titulo">Encuaderna <br><span class="resalto-azul">tus proyectos</span></h2>
+                            <p class="descripcion-hero">Anillados, empastados y cosidos para tesis, informes y catálogos.</p>
                             <div class="hero-cta">
-                                <a href="#" class="btn btn--whatsapp btn--hero" data-servicio="Personalizados" data-origen="Encabezado">
+                                <a href="#" class="btn btn--whatsapp btn--hero" data-servicio="Encuadernación" data-origen="Encabezado">
                                     <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#ico-wa"/></svg>
                                     Cotizar por WhatsApp
                                 </a>
-                                <a href="servicios/personalizados.html" class="hero-enlace">Ver servicio <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-chevron"/></svg></a>
+                                <a href="servicios/encuadernacion.html" class="hero-enlace">Ver servicio <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-chevron"/></svg></a>
                             </div>
                         </div>
                     </div>
 
-                    <div class="hero-controles">
-                        <button type="button" class="hero-tab activo" aria-current="true"><span class="hero-tab-barra"></span>Gran formato</button>
-                        <button type="button" class="hero-tab"><span class="hero-tab-barra"></span>Estampados</button>
-                        <button type="button" class="hero-tab"><span class="hero-tab-barra"></span>Personalizados</button>
-                        <button type="button" class="hero-pausa" aria-label="Pausar el cambio de imágenes">
-                            <svg class="ico-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7z"/><path d="M13.5 5H17v14h-3.5z"/></svg>
-                            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
-                        </button>
+                    <div class="hero-puntos">
+                        <button type="button" class="hero-punto activo" aria-label="Ver Impresión Digital Gran Formato" aria-current="true"></button>
+                        <button type="button" class="hero-punto" aria-label="Ver Impresión Digital Láser"></button>
+                        <button type="button" class="hero-punto" aria-label="Ver Encuadernación"></button>
                     </div>
                 </div>
             </div>
@@ -232,17 +231,17 @@
                     <img src="assets/gf-hero.jpg" alt="" width="1600" height="704"
                          fetchpriority="high" decoding="async">
                 </picture>
-                <picture class="hero-foto" style="--suelo:#b5b4c8">
+                <picture class="hero-foto" style="--suelo:#aeaec5">
                     <source media="(min-width: 1025px)" type="image/webp" sizes="(min-width: 1280px) 72vw, 78vw"
-                            srcset="assets/ph-estampados-1200.webp 1200w, assets/ph-estampados-1890.webp 1890w">
-                    <source type="image/webp" srcset="assets/ph-estampados-movil.webp">
-                    <img src="assets/ph-estampados.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async">
+                            srcset="assets/ph-laser-1200.webp 1200w, assets/ph-laser-1890.webp 1890w">
+                    <source type="image/webp" srcset="assets/ph-laser-movil.webp">
+                    <img src="assets/ph-laser.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async">
                 </picture>
-                <picture class="hero-foto" style="--suelo:#c18c65">
+                <picture class="hero-foto" style="--suelo:#9b8276">
                     <source media="(min-width: 1025px)" type="image/webp" sizes="(min-width: 1280px) 72vw, 78vw"
-                            srcset="assets/ph-regalos-1200.webp 1200w, assets/ph-regalos-1890.webp 1890w">
-                    <source type="image/webp" srcset="assets/ph-regalos-movil.webp">
-                    <img src="assets/ph-regalos.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async">
+                            srcset="assets/ph-encuadernacion-1200.webp 1200w, assets/ph-encuadernacion-1890.webp 1890w">
+                    <source type="image/webp" srcset="assets/ph-encuadernacion-movil.webp">
+                    <img src="assets/ph-encuadernacion.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async">
                 </picture>
             </div>
 
@@ -827,6 +826,6 @@
         <svg class="ico" width="30" height="30" aria-hidden="true"><use href="#ico-wa"/></svg>
     </a>
 
-    <script src="js/main.js?v=20261230g" defer></script>
+    <script src="js/main.js?v=20261230h" defer></script>
 </body>
 </html>
