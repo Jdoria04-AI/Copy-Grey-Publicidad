@@ -3763,7 +3763,7 @@ button {
 @media (max-width: 1024px) {
     /* El mismo arco, hecho con el borde redondeado de la foto. */
     .arco-foto {
-        aspect-ratio: 946 / 700;
+        aspect-ratio: 807 / 598;
         overflow: hidden;
         border: solid #0066ff;
         border-width: 10px 0 0 10px;
