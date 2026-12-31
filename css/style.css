@@ -1400,6 +1400,36 @@ button {
 .ts--verde  { --acento: var(--verde); }
 .ts--morado { --acento: var(--morado); }
 
+/* Variante con foto (portada): la foto ocupa el borde superior de la tarjeta
+   y el icono pasa a la insignia redonda .tp-foto-badge. */
+.tarjeta-servicio:has(.ts-foto) {
+    padding-top: 0;
+    overflow: hidden;
+}
+
+.ts-foto {
+    --pad: clamp(1.5rem, 1.8vw, 2rem);
+    position: relative;
+    display: block;
+    align-self: stretch;
+    aspect-ratio: 16 / 9;
+    margin: 0 calc(var(--pad) * -1) var(--sp-6);
+    overflow: hidden;
+    background-color: var(--gris-200);
+}
+
+.ts-foto picture { display: block; width: 100%; height: 100%; }
+
+.ts-foto img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.tarjeta-servicio:hover .ts-foto img { transform: scale(1.04); }
+
 /* Variante de servicios.html: la tarjeta suma la lista de lo que incluye.
    Reutiliza .tp-lista (su color sale del mismo --acento); aquí solo se
    compacta y se separa del "Ver servicio". */

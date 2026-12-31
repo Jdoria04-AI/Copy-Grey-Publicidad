@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
 
-    <link rel="stylesheet" href="css/style.css?v=20261230b">
+    <link rel="stylesheet" href="css/style.css?v=20261230c">
 
     <!-- Analítica: Google Analytics 4 + Meta Pixel (IDs en js/analytics.js) -->
     <script src="js/analytics.js" defer></script>
@@ -309,10 +309,18 @@
                 <div class="grid-servicios">
 
                     <a class="tarjeta-servicio ts--azul" href="servicios/impresion-digital-gran-formato.html" data-revelar style="--i:0">
-                        <span class="ts-icono">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="2" y="4" width="20" height="11" rx="2"/><path d="M8 15v5"/><path d="M16 15v5"/><path d="M6 8.5h9"/><path d="M6 11.5h5"/>
-                            </svg>
+                        <span class="ts-foto">
+                            <picture>
+                                <source type="image/webp" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 520px"
+                                        srcset="assets/srv-gran-formato-600.webp 600w, assets/srv-gran-formato-1100.webp 1100w">
+                                <img src="assets/srv-gran-formato.jpg" alt="Impresora de gran formato imprimiendo una guacamaya a todo color"
+                                     width="1100" height="518" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="tp-foto-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4" width="20" height="11" rx="2"/><path d="M8 15v5"/><path d="M16 15v5"/><path d="M6 8.5h9"/><path d="M6 11.5h5"/>
+                                </svg>
+                            </span>
                         </span>
                         <h3>Impresión Digital Gran Formato</h3>
                         <p>Pendones, vallas, avisos y vinilos para vitrina, con materiales resistentes a la intemperie.</p>
@@ -320,10 +328,18 @@
                     </a>
 
                     <a class="tarjeta-servicio ts--verde" href="servicios/impresion-digital-laser.html" data-revelar style="--i:1">
-                        <span class="ts-icono">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/>
-                            </svg>
+                        <span class="ts-foto">
+                            <picture>
+                                <source type="image/webp" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 520px"
+                                        srcset="assets/srv-laser-600.webp 600w, assets/srv-laser-1100.webp 1100w">
+                                <img src="assets/srv-laser.jpg" alt="Cabezal láser grabando el logo de Copy Grey Publicidad"
+                                     width="1100" height="511" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="tp-foto-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/>
+                                </svg>
+                            </span>
                         </span>
                         <h3>Impresión Digital Láser</h3>
                         <p>Tarjetas de presentación, papelería corporativa y folletos con acabado profesional y entrega rápida.</p>
@@ -331,10 +347,18 @@
                     </a>
 
                     <a class="tarjeta-servicio ts--morado" href="servicios/plotter-de-corte.html" data-revelar style="--i:2">
-                        <span class="ts-icono">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9"/><path d="M14.5 14.5L20 20"/><path d="M8.1 8.1L12 12"/>
-                            </svg>
+                        <span class="ts-foto">
+                            <picture>
+                                <source type="image/webp" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 520px"
+                                        srcset="assets/srv-plotter-600.webp 600w, assets/srv-plotter-1100.webp 1100w">
+                                <img src="assets/srv-plotter.jpg" alt="Plotter de corte troquelando stickers de Copy Grey Publicidad"
+                                     width="1100" height="550" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="tp-foto-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9"/><path d="M14.5 14.5L20 20"/><path d="M8.1 8.1L12 12"/>
+                                </svg>
+                            </span>
                         </span>
                         <h3>Plotter de Corte</h3>
                         <p>Rotulación vehicular, letras corpóreas y stickers troquelados con precisión milimétrica sobre vinilo.</p>
@@ -342,10 +366,18 @@
                     </a>
 
                     <a class="tarjeta-servicio ts--azul" href="servicios/estampados.html" data-revelar style="--i:3">
-                        <span class="ts-icono">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M20.4 3.5L16 2a8 8 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>
-                            </svg>
+                        <span class="ts-foto">
+                            <picture>
+                                <source type="image/webp" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 520px"
+                                        srcset="assets/srv-estampados-600.webp 600w, assets/srv-estampados-1100.webp 1100w">
+                                <img src="assets/srv-estampados.jpg" alt="Camiseta estampada con el logo de Copy Grey Publicidad en la plancha"
+                                     width="1100" height="619" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="tp-foto-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20.4 3.5L16 2a8 8 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>
+                                </svg>
+                            </span>
                         </span>
                         <h3>Estampados</h3>
                         <p>Serigrafía, DTF y sublimación para uniformes, camisetas y textiles con alta durabilidad al lavado.</p>
@@ -353,10 +385,18 @@
                     </a>
 
                     <a class="tarjeta-servicio ts--verde" href="servicios/personalizados.html" data-revelar style="--i:4">
-                        <span class="ts-icono">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 8h11v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M15 10.5h2.5a2.5 2.5 0 0 1 0 5H15"/><path d="M6 4.5v1.5"/><path d="M9.5 4v2"/><path d="M13 4.5v1.5"/>
-                            </svg>
+                        <span class="ts-foto">
+                            <picture>
+                                <source type="image/webp" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 520px"
+                                        srcset="assets/srv-personalizados-600.webp 600w, assets/srv-personalizados-1100.webp 1100w">
+                                <img src="assets/srv-personalizados.jpg" alt="Mug, termo y gorra personalizados con el logo de Copy Grey Publicidad"
+                                     width="1100" height="619" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="tp-foto-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 8h11v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M15 10.5h2.5a2.5 2.5 0 0 1 0 5H15"/><path d="M6 4.5v1.5"/><path d="M9.5 4v2"/><path d="M13 4.5v1.5"/>
+                                </svg>
+                            </span>
                         </span>
                         <h3>Mercancía Personalizada</h3>
                         <p>Mugs, camisetas, gorras y kits corporativos con tu marca, ideales para regalos y merchandising.</p>
@@ -364,10 +404,18 @@
                     </a>
 
                     <a class="tarjeta-servicio ts--morado" href="servicios/encuadernacion.html" data-revelar style="--i:5">
-                        <span class="ts-icono">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v18H5.5A1.5 1.5 0 0 1 4 19.5z"/><path d="M8 3v18"/><path d="M11.5 8h4"/><path d="M11.5 12h4"/>
-                            </svg>
+                        <span class="ts-foto">
+                            <picture>
+                                <source type="image/webp" sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 520px"
+                                        srcset="assets/srv-encuadernacion-600.webp 600w, assets/srv-encuadernacion-1100.webp 1100w">
+                                <img src="assets/srv-encuadernacion.jpg" alt="Cuadernos anillados y lapiceros de Copy Grey Publicidad"
+                                     width="1100" height="619" loading="lazy" decoding="async">
+                            </picture>
+                            <span class="tp-foto-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v18H5.5A1.5 1.5 0 0 1 4 19.5z"/><path d="M8 3v18"/><path d="M11.5 8h4"/><path d="M11.5 12h4"/>
+                                </svg>
+                            </span>
                         </span>
                         <h3>Encuadernación</h3>
                         <p>Anillado, empastado y cosido para tesis, informes, catálogos y documentos corporativos.</p>
@@ -756,6 +804,6 @@
         <svg class="ico" width="30" height="30" aria-hidden="true"><use href="#ico-wa"/></svg>
     </a>
 
-    <script src="js/main.js?v=20261230b" defer></script>
+    <script src="js/main.js?v=20261230c" defer></script>
 </body>
 </html>
