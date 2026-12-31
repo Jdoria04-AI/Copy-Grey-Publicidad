@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
 
-    <link rel="stylesheet" href="css/style.css?v=20261230c">
+    <link rel="stylesheet" href="css/style.css?v=20261230d">
 
     <!-- Analítica: Google Analytics 4 + Meta Pixel (IDs en js/analytics.js) -->
     <script src="js/analytics.js" defer></script>
@@ -438,7 +438,7 @@
              Usa assets/taller-900.webp y assets/taller-1600.webp (montaje).
              Reemplázalas por una foto real del taller cuando la tengas.
         ========================================================== -->
-        <section class="seccion">
+        <section class="seccion seccion-produccion">
             <div class="contenedor">
                 <div class="cta-produccion-grid">
 
@@ -447,14 +447,25 @@
                         <h2>Tecnología de punta <span class="texto-azul">en cada pieza</span></h2>
                         <p>
                             Contamos con equipo propio de impresión y corte de gran formato, así que
-                            controlamos cada paso del proceso: calidad constante, tiempos de entrega
-                            más cortos y precios sin intermediarios.
+                            tu proyecto no sale de nuestras manos: del diseño a la entrega.
                         </p>
-
-                        <ul class="lista-servicios">
-                            <li><svg class="ico" width="19" height="19" aria-hidden="true"><use href="#ico-check"/></svg> Impresión y corte en el mismo equipo</li>
-                            <li><svg class="ico" width="19" height="19" aria-hidden="true"><use href="#ico-check"/></svg> Materiales de alta resistencia y duración</li>
-                            <li><svg class="ico" width="19" height="19" aria-hidden="true"><use href="#ico-check"/></svg> Control de calidad en cada tiraje</li>
+                        <ul class="produccion-puntos">
+                            <li class="produccion-punto ts--azul">
+                                <span class="produccion-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/></svg></span>
+                                <span class="produccion-dato"><strong>Todo en un solo lugar</strong>Impresión, corte y estampado</span>
+                            </li>
+                            <li class="produccion-punto ts--morado">
+                                <span class="produccion-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+                                <span class="produccion-dato"><strong>Entregas más rápidas</strong>Controlamos cada paso</span>
+                            </li>
+                            <li class="produccion-punto ts--verde">
+                                <span class="produccion-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg></span>
+                                <span class="produccion-dato"><strong>Sin intermediarios</strong>Tratas directo con quien produce</span>
+                            </li>
+                            <li class="produccion-punto ts--azul">
+                                <span class="produccion-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                                <span class="produccion-dato"><strong>Calidad que dura</strong>Materiales resistentes y control en cada tiraje</span>
+                            </li>
                         </ul>
 
                         <a href="#" class="btn btn--whatsapp" data-servicio="Impresión Gran Formato y Plotter" data-origen="Sección producción propia">
@@ -466,13 +477,13 @@
                     <div class="cta-produccion-imagen" data-revelar style="--i:1">
                         <img src="assets/taller-1600.webp"
                              srcset="assets/taller-900.webp 900w, assets/taller-1600.webp 1600w"
-                             sizes="(max-width: 1024px) 100vw, 46vw"
+                             sizes="(max-width: 1024px) 100vw, 50vw"
                              width="1600" height="900"
                              alt="Taller con impresora láser, plotter de corte, impresora de gran formato y planchas para estampar camisetas"
                              loading="lazy" decoding="async">
                         <span class="cta-produccion-etiqueta">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-                            Equipo propio
+                            <span class="produccion-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg></span>
+                            <span class="produccion-dato"><strong>Equipo propio</strong>Impresión · Corte · Estampado</span>
                         </span>
                     </div>
 
@@ -803,6 +814,6 @@
         <svg class="ico" width="30" height="30" aria-hidden="true"><use href="#ico-wa"/></svg>
     </a>
 
-    <script src="js/main.js?v=20261230c" defer></script>
+    <script src="js/main.js?v=20261230d" defer></script>
 </body>
 </html>

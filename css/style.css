@@ -1529,10 +1529,18 @@ button {
    con una foto real. Mismo patrón de texto que el resto del sitio (eyebrow +
    h2 + lista con check), pero alineado a la izquierda en vez de centrado.
    ========================================================================== */
+.seccion-produccion {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(48% 70% at 88% 45%, rgba(0, 92, 230, 0.13), transparent 70%),
+        linear-gradient(180deg, var(--blanco), #eef4ff);
+}
+
 .cta-produccion-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, var(--sp-12));
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 4.5vw, 5.5rem);
     align-items: center;
 }
 
@@ -1540,54 +1548,134 @@ button {
 
 .cta-produccion-texto h2 { margin-bottom: var(--sp-5); }
 
+.cta-produccion-texto h2 .texto-azul {
+    background: linear-gradient(90deg, #1670ff, #0047c2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
 .cta-produccion-texto > p {
     margin-bottom: var(--sp-6);
     font-size: var(--fs-lead);
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--gris-600);
 }
 
-.cta-produccion-texto .lista-servicios {
+/* --- Tarjetitas de beneficios (el color sale de .ts--azul / verde / morado) --- */
+.produccion-puntos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-4);
     margin-bottom: var(--sp-8);
+    padding: 0;
+    list-style: none;
+}
+
+.produccion-punto {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    padding: var(--sp-4);
+    background-color: var(--blanco);
+    border: 1px solid rgba(2, 22, 56, 0.07);
+    border-radius: var(--radio-md);
+    box-shadow: var(--sombra-sm);
+    transition: transform var(--dur) var(--ease),
+                border-color var(--dur) var(--ease),
+                box-shadow var(--dur) var(--ease);
+}
+
+.produccion-punto:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--acento) 32%, transparent);
+    box-shadow: 0 14px 28px color-mix(in srgb, var(--acento) 15%, transparent);
+}
+
+.produccion-icono {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    color: var(--acento, var(--brand-500));
+    background-color: color-mix(in srgb, var(--acento, var(--brand-500)) 11%, transparent);
+}
+
+.produccion-icono svg { width: 22px; height: 22px; }
+
+.produccion-dato {
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    color: var(--gris-600);
+}
+
+.produccion-dato strong {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--fuente-display);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--brand-900);
 }
 
 /* --- Imagen --- */
 .cta-produccion-imagen {
     position: relative;
+    isolation: isolate;
+    margin: 0 var(--sp-6) var(--sp-8) 0;
+}
+
+/* Panel azul desplazado detrás de la foto. */
+.cta-produccion-imagen::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: calc(var(--sp-6) * -1) calc(var(--sp-6) * -1) calc(var(--sp-6) * -1) 22%;
+    border-radius: calc(var(--radio-lg) + 8px);
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.28) 1.5px, transparent 2px) 0 0 / 16px 16px,
+        linear-gradient(135deg, #2f7dff, #0047c2 60%, #011a45);
 }
 
 .cta-produccion-imagen img {
     display: block;
     width: 100%;
     height: auto;
+    border: 6px solid var(--blanco);
     border-radius: var(--radio-lg);
     box-shadow: var(--sombra-xl);
 }
 
-/* Etiqueta flotante sobre la esquina de la foto, mismo lenguaje visual que
-   el badge "Más popular" de paquetes.html. */
+/* Etiqueta flotante: asoma por fuera de la foto para no taparla. */
 .cta-produccion-etiqueta {
     position: absolute;
-    left: var(--sp-6);
-    bottom: var(--sp-6);
-    display: inline-flex;
+    left: calc(var(--sp-6) * -1);
+    bottom: calc(var(--sp-10) * -1);
+    display: flex;
     align-items: center;
-    gap: var(--sp-2);
-    padding: var(--sp-2) var(--sp-5);
+    gap: var(--sp-3);
+    padding: var(--sp-3) var(--sp-5) var(--sp-3) var(--sp-3);
     background-color: var(--blanco);
-    border-radius: var(--radio-pill);
+    border-radius: var(--radio-md);
     box-shadow: var(--sombra-lg);
-    font-size: var(--fs-xs);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--brand-900);
 }
 
-.cta-produccion-etiqueta svg {
-    width: 16px;
-    height: 16px;
-    color: var(--brand-500);
+.cta-produccion-etiqueta .produccion-icono {
+    color: var(--blanco);
+    background: linear-gradient(145deg, var(--brand-400), var(--brand-500));
+}
+
+@media (max-width: 1024px) {
+    .cta-produccion-imagen { margin: var(--sp-6) var(--sp-4) var(--sp-10); }
+    .cta-produccion-etiqueta { left: var(--sp-4); }
+}
+
+@media (max-width: 480px) {
+    .produccion-puntos { grid-template-columns: minmax(0, 1fr); gap: var(--sp-3); }
+    .cta-produccion-imagen { margin-inline: var(--sp-2); }
+    .cta-produccion-imagen::before { inset: calc(var(--sp-4) * -1) calc(var(--sp-2) * -1) calc(var(--sp-4) * -1) 22%; }
 }
 
 
