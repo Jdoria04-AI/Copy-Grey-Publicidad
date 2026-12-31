@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
 
-    <link rel="stylesheet" href="css/style.css?v=20261230e">
+    <link rel="stylesheet" href="css/style.css?v=20261230g">
 
     <!-- Analítica: Google Analytics 4 + Meta Pixel (IDs en js/analytics.js) -->
     <script src="js/analytics.js" defer></script>
@@ -169,60 +169,60 @@
         <!-- =========================================================
              1. HERO
         ========================================================== -->
-        <section id="inicio" class="hero hero--onda hero-dark">
+        <section id="inicio" class="hero hero--onda hero-dark" data-carrusel>
             <div class="hero-container">
                 <div class="hero-text">
-                    <span class="subtitulo">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        Impresión y publicidad en Lorica, Córdoba
-                    </span>
-
-                    <h1>Imprime fuerza <br class="br-desktop">en <span class="resalto-azul">tu marca</span></h1>
-
-                    <p class="descripcion-hero">
-                        Pendones, avisos, vinilos, tarjetas y camisetas con tu logo.
-                        <br class="br-desktop"><strong>Diseñamos, producimos y entregamos</strong> en todo el país.
-                    </p>
-
-                    <ul class="hero-beneficios">
-                        <li class="beneficio">
-                            <span class="beneficio-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg></span>
-                            Cotización el mismo día
-                        </li>
-                        <li class="beneficio">
-                            <span class="beneficio-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 12h.01"/><path d="M13 12h.01"/><path d="M17 12h.01"/></svg></span>
-                            Asesoría gratuita
-                        </li>
-                        <li class="beneficio">
-                            <span class="beneficio-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-                            Diseño profesional
-                        </li>
-                        <li class="beneficio">
-                            <span class="beneficio-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5h13v11H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="6" cy="18.5" r="2"/><circle cx="18" cy="18.5" r="2"/></svg></span>
-                            Entregas rápidas
-                        </li>
-                    </ul>
-
-                    <div class="hero-cta">
-                        <a href="#" class="btn btn--whatsapp btn--hero" data-servicio="Consulta general" data-origen="Encabezado">
-                            <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#ico-wa"/></svg>
-                            Cotizar por WhatsApp
-                        </a>
-                        <a href="#servicios" class="btn btn--fantasma btn--hero">
-                            Ver servicios
-                            <svg class="flecha-btn" width="20" height="20" aria-hidden="true"><use href="#ico-flecha"/></svg>
-                        </a>
+                    <!-- Carrusel: cada .hero-slide va con la .hero-foto de su misma posición. -->
+                    <div class="hero-slides">
+                        <div class="hero-slide activo">
+                            <h1 class="hero-titulo">Imprime fuerza <br>en <span class="resalto-azul">tu marca</span></h1>
+                            <p class="descripcion-hero">Pendones, avisos y vallas a todo color, para que te vean desde lejos.</p>
+                            <div class="hero-cta">
+                                <a href="#" class="btn btn--whatsapp btn--hero" data-servicio="Impresión Digital Gran Formato" data-origen="Encabezado">
+                                    <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#ico-wa"/></svg>
+                                    Cotizar por WhatsApp
+                                </a>
+                                <a href="servicios/impresion-digital-gran-formato.html" class="hero-enlace">Ver servicio <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-chevron"/></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-slide">
+                            <h2 class="hero-titulo">Viste a tu equipo <br>con <span class="resalto-azul">tu marca</span></h2>
+                            <p class="descripcion-hero">Camisetas y uniformes estampados con tu logo, listos para usar.</p>
+                            <div class="hero-cta">
+                                <a href="#" class="btn btn--whatsapp btn--hero" data-servicio="Estampados" data-origen="Encabezado">
+                                    <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#ico-wa"/></svg>
+                                    Cotizar por WhatsApp
+                                </a>
+                                <a href="servicios/estampados.html" class="hero-enlace">Ver servicio <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-chevron"/></svg></a>
+                            </div>
+                        </div>
+                        <div class="hero-slide">
+                            <h2 class="hero-titulo">Regala detalles <br>con <span class="resalto-azul">tu marca</span></h2>
+                            <p class="descripcion-hero">Mugs, termos y gorras personalizados para clientes, equipos y eventos.</p>
+                            <div class="hero-cta">
+                                <a href="#" class="btn btn--whatsapp btn--hero" data-servicio="Personalizados" data-origen="Encabezado">
+                                    <svg class="ico" width="22" height="22" aria-hidden="true"><use href="#ico-wa"/></svg>
+                                    Cotizar por WhatsApp
+                                </a>
+                                <a href="servicios/personalizados.html" class="hero-enlace">Ver servicio <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#ico-chevron"/></svg></a>
+                            </div>
+                        </div>
                     </div>
 
-                    <p class="hero-horario">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                        <span>Lun a Vie 8:00 a.m. – 6:00 p.m.</span> <span>Sáb 8:00 a.m. – 1:00 p.m.</span>
-                    </p>
+                    <div class="hero-controles">
+                        <button type="button" class="hero-tab activo" aria-current="true"><span class="hero-tab-barra"></span>Gran formato</button>
+                        <button type="button" class="hero-tab"><span class="hero-tab-barra"></span>Estampados</button>
+                        <button type="button" class="hero-tab"><span class="hero-tab-barra"></span>Personalizados</button>
+                        <button type="button" class="hero-pausa" aria-label="Pausar el cambio de imágenes">
+                            <svg class="ico-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7z"/><path d="M13.5 5H17v14h-3.5z"/></svg>
+                            <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <div class="hero-image" aria-hidden="true">
-                <picture>
+                <picture class="hero-foto activo" style="--suelo:#708ac2">
                     <!-- Escritorio: versión con el piso extendido hacia abajo,
                          para que llegue hasta la barra de confianza. -->
                     <source media="(min-width: 1025px)" type="image/webp" sizes="(min-width: 1280px) 72vw, 78vw"
@@ -231,6 +231,18 @@
                             srcset="assets/gf-hero-1000.webp 1000w, assets/gf-hero-1600.webp 1600w">
                     <img src="assets/gf-hero.jpg" alt="" width="1600" height="704"
                          fetchpriority="high" decoding="async">
+                </picture>
+                <picture class="hero-foto" style="--suelo:#b5b4c8">
+                    <source media="(min-width: 1025px)" type="image/webp" sizes="(min-width: 1280px) 72vw, 78vw"
+                            srcset="assets/ph-estampados-1200.webp 1200w, assets/ph-estampados-1890.webp 1890w">
+                    <source type="image/webp" srcset="assets/ph-estampados-movil.webp">
+                    <img src="assets/ph-estampados.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async">
+                </picture>
+                <picture class="hero-foto" style="--suelo:#c18c65">
+                    <source media="(min-width: 1025px)" type="image/webp" sizes="(min-width: 1280px) 72vw, 78vw"
+                            srcset="assets/ph-regalos-1200.webp 1200w, assets/ph-regalos-1890.webp 1890w">
+                    <source type="image/webp" srcset="assets/ph-regalos-movil.webp">
+                    <img src="assets/ph-regalos.jpg" alt="" width="1000" height="563" loading="lazy" decoding="async">
                 </picture>
             </div>
 
@@ -815,6 +827,6 @@
         <svg class="ico" width="30" height="30" aria-hidden="true"><use href="#ico-wa"/></svg>
     </a>
 
-    <script src="js/main.js?v=20261230e" defer></script>
+    <script src="js/main.js?v=20261230g" defer></script>
 </body>
 </html>

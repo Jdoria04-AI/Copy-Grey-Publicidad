@@ -425,10 +425,77 @@
     }
 
 
+
+    /* ======================================================================
+       Carrusel del encabezado de la portada. La barra de progreso de la
+       pestaña activa es la que marca el tiempo (animación hero-avance en el
+       CSS): al terminar, pasa a la siguiente foto. Se detiene mientras el
+       cursor o el foco están sobre el texto, y del todo con el botón.
+       ====================================================================== */
+    function carruselHero() {
+        const hero = $('[data-carrusel]');
+        if (!hero) return;
+
+        const textos = $$('.hero-slide', hero);
+        const fotos  = $$('.hero-foto', hero);
+        const tabs   = $$('.hero-tab', hero);
+        const zona   = $('.hero-text', hero);
+        const pausa  = $('.hero-pausa', hero);
+        let actual = 0;
+
+        function mostrar(n) {
+            actual = (n + tabs.length) % tabs.length;
+            [textos, fotos, tabs].forEach((grupo) =>
+                grupo.forEach((el, i) => el.classList.toggle('activo', i === actual)));
+            tabs.forEach((tab, i) => {
+                if (i === actual) tab.setAttribute('aria-current', 'true');
+                else tab.removeAttribute('aria-current');
+            });
+        }
+
+        function marchar(si) {
+            hero.classList.toggle('en-marcha', si);
+            hero.classList.toggle('detenido', !si);
+            pausa.setAttribute('aria-label', si ? 'Pausar el cambio de imágenes' : 'Reanudar el cambio de imágenes');
+        }
+
+        const esperar = (si) => () => hero.classList.toggle('en-espera', si);
+
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => mostrar(i));
+            tab.addEventListener('animationend', () => mostrar(actual + 1));
+        });
+        pausa.addEventListener('click', () => marchar(!hero.classList.contains('en-marcha')));
+
+        zona.addEventListener('mouseenter', esperar(true));
+        zona.addEventListener('mouseleave', esperar(false));
+        zona.addEventListener('focusin', (e) => {
+            if (e.target.matches(':focus-visible')) esperar(true)();
+        });
+        zona.addEventListener('focusout', esperar(false));
+
+        // Deslizar con el dedo.
+        let x0 = null, y0 = null;
+        hero.addEventListener('touchstart', (e) => {
+            x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+        }, { passive: true });
+        hero.addEventListener('touchend', (e) => {
+            if (x0 === null) return;
+            const dx = e.changedTouches[0].clientX - x0;
+            const dy = e.changedTouches[0].clientY - y0;
+            if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) mostrar(actual + (dx < 0 ? 1 : -1));
+            x0 = null;
+        });
+
+        marchar(!prefiereMenosMovimiento());
+    }
+
+
     /* ======================================================================
        Arranque
        ====================================================================== */
     function iniciar() {
+        carruselHero();
         enlacesWhatsApp();
         datosContacto();
         anioFooter();
